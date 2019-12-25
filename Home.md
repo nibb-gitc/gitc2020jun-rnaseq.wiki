@@ -53,7 +53,7 @@
 
 ### UNIX/R 入門
 
-  * [NIBB GI トレーニングコース 2019年5月 準備編](https://github.com/nibb-unix/gitc201905-unix/wiki)
+  * [NIBB GI トレーニングコース 2020年2月 準備編](https://github.com/nibb-unix/gitc202002-unix/wiki)
 
 UNIX 環境の構築に関する資料
 
@@ -110,4 +110,4 @@ Rの基礎とプログラミング技法(丸善出版)  U.リゲス著　石田�
 [[Tips]]
 
 ## アンケート
-* [コース受講後にアンケートにご協力ください。](https://docs.google.com/forms/d/e/1FAIpQLSf0sn5r1xJOejkjSOB7oOAnI2qeenR2qDBPNgWbn5P-IxgWjg/closedform)
+* [コース受講後にアンケートにご協力ください。]()
