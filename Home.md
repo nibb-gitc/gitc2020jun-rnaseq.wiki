@@ -24,8 +24,8 @@
 
 UNIX 環境の構築に関する資料
 
-  * [Mac UNIX環境構築ガイド](https://github.com/nibb-unix/gitc2017a-unixr/blob/master/documents/unix_env_osx.pdf)
-  * [Windows UNIX環境構築ガイド](https://github.com/nibb-unix/gitc2017a-unixr/blob/master/documents/unix_env_windows.pdf)
+  * [Mac UNIX環境構築ガイド](https://github.com/nibb-unix/gitc202002-unix/blob/master/documents/terminal.pdf)
+  * [Windows UNIX環境構築ガイド](https://github.com/nibb-unix/gitc202002-unix/blob/master/documents/WSL.pdf)
 
 ### Web links
 
