@@ -19,5 +19,5 @@
 
 * UNIXコマンドライン環境を構築
   * MacはターミナルがOS標準でインストール済
-  * Windows :
+  * Windows :WLS
 
