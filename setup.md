@@ -21,7 +21,7 @@
   * R　
     * https://www.r-project.org/
     * 追加のパッケージとして edgeR, dendextend, gplots が必要です。関連するパッケージも含めてインストールしてください。
-　* ErmineJ
+  * ErmineJ
     * https://erminej.msl.ubc.ca/download/
     * 起動のためには別途 Java（Java8以上）をインストールする必要があります。
 
