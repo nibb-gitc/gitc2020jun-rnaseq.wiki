@@ -33,5 +33,5 @@
   * macOS
     * OS標準の"ターミナル.app"を使用します。
   * Windows10 
-    * Windows Subsystem for Linux および Windows Terminal を使用します。使用方法はこちらのpdfを参照してください。
+    * Windows Subsystem for Linux および Windows Terminal を使用します。使用方法はこちら(https://github.com/nibb-gitc/gitc2020feb-rnaseq/blob/master/documents/WSL.pdf)を参照してください。
 
