@@ -2,7 +2,7 @@
 
 受講生は、必ず以下の宿題を行なった上で、トレーニングコースにのぞんでください。
 
-宿題を行うにあたって、2月に開催した、**ゲノムインフォマティクス・トレーニングコース 準備編** [「UNIX・R・NGSの基礎」](https://github.com/nibb-unix/gitc202002-unix/wiki)が、参考になるでしょう。
+宿題を行うにあたって、2月に開催した、ゲノムインフォマティクス・トレーニングコース 準備編 [「UNIX・R・NGSの基礎」](https://github.com/nibb-unix/gitc202002-unix/wiki)が、参考になるでしょう。
 
 ## RNA-seq全般に関する宿題
 
@@ -31,7 +31,7 @@ less, cat, head, tail, wc, grep
 
 コースではRを使った解析を行います。Rの基本的な操作に慣れておいてください。
 
-習熟度の目安としては、plotによる散布図の作製まで（[PDF版Rコーステキスト](https://github.com/nibb-unix/gitc202002-unix/blob/master/documents/2_R.pdf) p1-40上に該当）は最低限マスターしておくこと。
+習熟度の目安としては、plotによる散布図の作製まで（[PDF版R入門コーステキスト](https://github.com/nibb-unix/gitc202002-unix/blob/master/documents/2_R.pdf) p1-40上に該当）は最低限マスターしておくこと。
 
 * [R入門（コーステキスト）]()
 
