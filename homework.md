@@ -14,7 +14,7 @@ RNA-seqの主な目的を、2つ挙げなさい。
 
 * [UNIX入門（コーステキスト）]()
 
-1. UNIXの階層型ディレクトリの構造を理解する。（印刷版UNIXコーステキスト p5-11上、PDF版UNIXコーステキスト p8-21上に該当）
+1. UNIXの階層型ディレクトリの構造を理解する。（[PDF版UNIXコーステキスト](https://github.com/nibb-unix/gitc202002-unix/blob/master/documents/1_unix.pdf) p9-14上に該当）
 
 2. 次のコマンドに習熟しておく。テキストの該当ページを参照。
 
@@ -31,7 +31,7 @@ less, cat, head, tail, wc, grep
 
 コースではRを使った解析を行います。Rの基本的な操作に慣れておいてください。
 
-習熟度の目安としては、plotによる散布図の作製まで（印刷版Rコーステキスト p59-78上、PDF版Rコーステキスト p1-40上に該当）は最低限マスターしておくこと。
+習熟度の目安としては、plotによる散布図の作製まで（[PDF版Rコーステキスト](https://github.com/nibb-unix/gitc202002-unix/blob/master/documents/2_R.pdf) p1-40上に該当）は最低限マスターしておくこと。
 
 * [R入門（コーステキスト）]()
 
