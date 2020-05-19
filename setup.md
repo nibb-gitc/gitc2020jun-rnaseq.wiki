@@ -8,6 +8,7 @@
     * https://zoom.us/jp-jp/meetings.html
     * 講義はZoomで配信されます。
     * クライアント版を推奨いたします。
+    * インストール・利用方法はこちら([https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/Zoom_setup.pdf](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/Zoom_setup.pdf))
 
   * Discord　
     * https://discord.com/download
