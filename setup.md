@@ -30,7 +30,7 @@
     * Excel, OpenOffice Calc, Numbers など何を使用しても構いません。
 
 ## リモートログイン・シェル環境の構築
-* コースの実習では、生物情報解析システムにログインを行い、UNIXコマンドラインを実行します。そのための環境をお手持ちの端末に準備していただきます。
+* コースの実習では、基生研内にある「生物情報解析システム」にログインを行い、UNIXコマンドラインを実行します。そのための環境をお手持ちの端末に準備していただきます。
   * macOS
     * OS標準の"ターミナル.app"を使用します。使用方法はこちら([https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/terminal.pdf](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/terminal.pdf))
   * Windows10 
