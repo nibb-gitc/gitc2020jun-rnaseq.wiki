@@ -30,9 +30,9 @@
     * Excel, OpenOffice Calc, Numbers など何を使用しても構いません。
 
 ## リモートログイン・シェル環境の構築
-* コースの実習では、基生研内の大型コンピュータ「生物情報解析システム」にログインしてUNIXを実行します。そのための環境をお手持ちの端末に準備ください。
+* コースの実習では、基生研内の大型計算サーバ「生物情報解析システム」にログインしてUNIXを実行します。そのための環境をお手持ちの端末に準備ください。
   * VPN接続
-    * 基生研内のコンピュータにログインする前に、まず「VPN接続」と呼ばれる特別な接続を基生研に対して実行する必要があります。詳しいやり方は受講生の皆様にメールでご連絡いたします。
+    * 基生研内の計算サーバにログインする前に、まず「VPN接続」と呼ばれる特別な接続を基生研に対して実行する必要があります。詳しいやり方は受講生の皆様にメールでご連絡いたします。
   * macOS
     * OS標準の"ターミナル.app"を使用します。使用方法はこちら([https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/terminal.pdf](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/terminal.pdf))
   * Windows10 
