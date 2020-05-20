@@ -8,7 +8,7 @@
     * https://zoom.us/jp-jp/meetings.html
     * 講義はZoomで配信されます。
     * クライアント版を推奨いたします。
-    * インストール・利用方法はこちら([https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/Zoom_setup.pdf](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/Zoom_setup.pdf))
+    * インストール・利用方法は[こちら](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/Zoom_setup.pdf)
 
   * Discord　
     * https://discord.com/download
@@ -34,8 +34,8 @@
   * VPN接続（Mac, Windows どちらも必須）
     * 基生研内の計算サーバにログインする前に、まず「VPN接続」と呼ばれる特別な接続を基生研に対して実行する必要があります。詳しいやり方は受講生の皆様にメールでご連絡いたします。
   * MacOS
-    * OS標準の"ターミナル.app"を使用します。使用方法はこちら([https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/terminal.pdf](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/terminal.pdf))
+    * OS標準の"ターミナル.app"を使用します。使用方法は[こちら](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/terminal.pdf)
   * Windows10 
-    * Windows Subsystem for Linux および Windows Terminal を使用します。使用方法はこちら([https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/WSL.pdf](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/WSL.pdf))
+    * Windows Subsystem for Linux および Windows Terminal を使用します。使用方法は[こちら](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/WSL.pdf)
 
 
