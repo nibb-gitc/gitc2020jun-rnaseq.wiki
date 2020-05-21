@@ -40,6 +40,6 @@
   * Windows10 
     * Windows Subsystem for Linux および Windows Terminal を使用します。使用方法は[こちら](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/WSL.pdf)
 
-### 以上の構築が終わりましたら、connection test の手順に従って接続テストを行ってください
+### 以上の構築が終わりましたら、[connection test](https://github.com/nibb-gitc/gitc2020jun-rnaseq/wiki/connection-test) の手順に従って接続テストを行ってください
 
 
