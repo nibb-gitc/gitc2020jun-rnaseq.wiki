@@ -12,7 +12,7 @@ RNA-seqの主な目的を、2つ挙げなさい。
 
 トレーニングコースでのほとんどの操作はUNIX環境のコマンドラインで行います。UNIXのコマンドライン操作に慣れ、基本的なコマンドは把握しておいて下さい。トレーニングコース準備編のUNIX入門を全て把握する事が理想ではありますが、短期間で完全にマスターする事は困難です。本コース受講に際しては、最低限以下の内容までは把握して臨んでください。
 
-* [UNIX入門（コーステキスト）]()
+* [UNIX入門（コーステキスト）](https://github.com/nibb-unix/gitc202002-unix/blob/master/documents/1_unix.pdf)
 
 1. UNIXの階層型ディレクトリの構造を理解する。（[PDF版UNIXコーステキスト](https://github.com/nibb-unix/gitc202002-unix/blob/master/documents/1_unix.pdf) p9-14上に該当）
 
