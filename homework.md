@@ -51,7 +51,7 @@ less, cat, head, tail, wc, grep
 
 以下の問題資料中で空欄となっているデータ形式名、およびコマンド行を埋めて完成させて下さい。この資料はコース中に使います。
 
-* [問題資料](https://github.com/nibb-gitc/gitc2019may-rnaseq/blob/master/homework/NGSreview.pdf)
+* [問題資料](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/NGS_command.pdf)
 
 * 参考資料
     + [NGS基本データフォーマット（コーステキスト）](https://github.com/nibb-unix/gitc202002-unix/blob/master/documents/4_format.pdf)
