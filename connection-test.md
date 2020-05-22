@@ -6,7 +6,7 @@
 
 ### 2. 基生研内の実習用計算サーバにsshログイン
 * 必ずVPN接続をした状態でsshログインします
-* 資料はこちら（bias5へのログインとデータ転送）
+* 資料はこちら([bias5へのログインとデータ転送](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/documents/GITC_bias_sshscp.pdf))
 * sshログインには、メールでお送りしたアカウントとパスワードを使用します
 * 講義で使用する計算サーバへのsshログインができることを確認してください
   * bias5.nibb.ac.jp というマシンにログインして実習を行います
