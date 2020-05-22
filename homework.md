@@ -54,5 +54,5 @@ less, cat, head, tail, wc, grep
 * [問題資料](https://github.com/nibb-gitc/gitc2019may-rnaseq/blob/master/homework/NGSreview.pdf)
 
 * 参考資料
-    + [NGS基本データフォーマット（コーステキスト）](https://github.com/nibb-unix/gitc201905-unix/blob/master/documents/4_NGSformat.pdf)
-    + [クオリティコントロールとNGS基本ツール（コーステキスト）](https://github.com/nibb-unix/gitc201905-unix/blob/master/documents/5_qual_tool.pdf)
+    + [NGS基本データフォーマット（コーステキスト）](https://github.com/nibb-unix/gitc202002-unix/blob/master/documents/4_format.pdf)
+    + [クオリティコントロールとNGS基本ツール（コーステキスト）](https://github.com/nibb-unix/gitc202002-unix/blob/master/documents/5_NGS.pdf)
