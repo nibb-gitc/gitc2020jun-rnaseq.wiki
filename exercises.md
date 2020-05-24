@@ -12,7 +12,7 @@
 * [[ex9]] -- [advanced] Trinityによる de novo assembly
 * [ex10](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex10) -- Gene set analysis
 * [ex11](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex11) -- ErmineJ tutorial
-* [ex14](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex14) -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon
+* [ex14] -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon
 
 
 ## 実戦演習
