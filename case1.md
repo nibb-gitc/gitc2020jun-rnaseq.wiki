@@ -64,37 +64,43 @@ $ gunzip Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz
 $ grep "^>" Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa |wc
 
 # 方法２
-seqkit stats Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa
+$ seqkit stats Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa
+
+# => 結果
 file              format  type  num_seqs     sum_len  min_len  avg_len  max_len
 Athaliana_....fa  FASTA   DNA     27,416  40,622,613       21  1,481.7   16,347
 ```
+## Prepare Illumina read files
 
-### Input readsの準備
+Six Illumina read files are saved in ~/data/IlluminaReads
 
-```
-$cat *.fastq > left_all.fq
-```
+まずはlsコマンドでファイルサイズなどを確認
 
-Run Trinity
-(example)
 ```sh
-# prepare input reads
-$ cat *.R1.fastq > left_all.fq
-$ cat *.R2.fastq > right_all.fq
-
-# Run Trinity
-$ Trinity --seqType fq --left left_all.fq --right right_all.fq 
-          --CPU 8 --max_memory 20G
+$ ls -lh  data/IlluminaReads/
+total 486M
+-rw-r--r-- 1 shige analyins 77M Mar  1  2018 D1_R1.fastq
+-rw-r--r-- 1 shige analyins 68M Mar  1  2018 D2_R1.fastq
+-rw-r--r-- 1 shige analyins 88M Mar  1  2018 D3_R1.fastq
+-rw-r--r-- 1 shige analyins 97M Mar  1  2018 L1_R1.fastq
+-rw-r--r-- 1 shige analyins 82M Mar  1  2018 L2_R1.fastq
+-rw-r--r-- 1 shige analyins 77M Mar  1  2018 L3_R1.fastq
 ```
-Result: ''Trinity.fasta''
 
-### Quality assessment
+それぞれのファイルが何本のリードを含んでいるかを確認しておく。
 
-Trinityソフトウェアに含まれる　`TrinityStats.pl` でassembly statisticsをチェック。
-
+```bash
+$ seqkit stats data/IlluminaReads/*fastq
+# => output
+file                            format  type  num_seqs     sum_len  min_len  avg_len  max_len
+data/IlluminaReads/D1_R1.fastq  FASTQ   DNA    382,799  29,047,372       51     75.9       76
+data/IlluminaReads/D2_R1.fastq  FASTQ   DNA    336,384  25,474,502       51     75.7       76
+data/IlluminaReads/D3_R1.fastq  FASTQ   DNA    436,695  33,107,457       51     75.8       76
+data/IlluminaReads/L1_R1.fastq  FASTQ   DNA    485,913  36,864,248       51     75.9       76
+data/IlluminaReads/L2_R1.fastq  FASTQ   DNA    407,812  30,943,819       51     75.9       76
+data/IlluminaReads/L3_R1.fastq  FASTQ   DNA    382,669  28,988,314       51     75.8       76
 ```
-$TRINITY_HOME/util/TrinityStats.pl Trinity.fasta
-```
+
 
 ## Mapping Illumina Reads to Trinity contigs using bowtie2
 
