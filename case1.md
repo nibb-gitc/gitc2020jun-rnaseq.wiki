@@ -57,6 +57,17 @@ transcript-base RNA-seq パイプラインで、referenceに何を使うかは�
 $ cp ~/data/EX/case3/JGI/Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz ./
 $ gunzip Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz
 ```
+解凍したreference transcript のファイルには幾つtranscriptが含まれているか確認しておきましょう。
+
+```sh
+# 方法１
+$ grep "^>" Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa |wc
+
+# 方法２
+seqkit stats Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa
+file              format  type  num_seqs     sum_len  min_len  avg_len  max_len
+Athaliana_....fa  FASTA   DNA     27,416  40,622,613       21  1,481.7   16,347
+```
 
 ### Input readsの準備
 
