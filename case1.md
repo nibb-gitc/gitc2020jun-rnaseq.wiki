@@ -1,50 +1,37 @@
 # Case study 1: Transcript-based RNA-seq pipeline
 
-
-de novo assembly and differential expression analysis
-
-updated: July 27, 2018
+updated: May 26, 2020
 
 Copyright: Shuji Shigenobu <shige@nibb.ac.jp> (NIBB)
 
 ## Pipeline overview
 
-transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。イルミナMiSeqのショートリードを用いて、de novo RNA-seq アセンブリと得られたコンティグの簡易アノテーション、発現量推定と発現比較解析までのプロトコルを具体的なスクリプトやコマンドを追って説明する。
+transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。発現量推定と発現比較解析までのプロトコルを具体的なスクリプトやコマンドを追って説明する。
 
 実験デザイン：シロイヌナズナ _Arabidopsis thaliana_ を明条件(L)と暗条件(D)で育て、それぞれ3個体からRNAを抽出して (three biological replicates)、illumina TruSeq kitでRNA-seqライブラリを作製し、イルミナシーケンサーMiSeqでシーケンスした(片側76base シーケンス)。明暗 (L vs D) の条件の差で発現の異なる遺伝子を同定したい。
 
-モデル植物シロイヌナズナはゲノムシーケンスは既知だが、ここではあえてゲノム情報は使わず、de novo RNA-seqのアプローチで解析する。
-
 ```
 [Strategy]
-1. de novo assembly to build transcriptome reference
-   tool: Trinity
-
-2. mapping reads to transcriptome reference
-   tool: bowtie2
+1. mapping reads to transcriptome reference and abundance estimation
+   tool: salmon
    
-3. abundance estimation
-   tool: eXpress
-
-4. differential expression analysis
+2. differential expression analysis
    tool: edgeR
 
-5. annotation of reference sequences
-   tool: blastx
 ```
 
 ## Setup
 
 ### Software
 
-本解析に必要なソフトウェアは以下の通り。すべて演習用のMacにインストール済み。
+本解析に必要なソフトウェアは以下の通り。
 
-* bowtie2, eXpress, edgeR, MS Excel, NCBI BLAST
+* salmon, edgeR, 
 
 ### Data set
 
 ```
-~/data/EX/prac1/
+~/data/EX/case1/
 |-- Data
 |   |-- Trinity.fasta
 |   |-- blastx_results.txt
@@ -62,13 +49,14 @@ transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。イ
 |   `-- merge_express_results.rb
 ```
 
+## Prepare reference transcripts
 
-## de novo RNA-seq assembly using Trinity
+transcript-base RNA-seq パイプラインで、referenceに何を使うかはとても重要です。ここでは、JGIのPhytozome (https://phytozome.jgi.doe.gov/pz/portal.html) が整理した、Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz をリファレンスとして使うことにします。１遺伝子につき代表的なスプライシングバリアントが１つ選ばれているので、得られた結果の解釈やその後の解析がgene単位でやりやすいためです。
 
-
-Trinity でRNA-seq readsをde novo assembling.
-
-(注：TrinityはLinux上でしか稼働しないので、本講習ではskipする。)
+```sh
+$ cp ~/data/EX/case3/JGI/Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz ./
+$ gunzip Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz
+```
 
 ### Input readsの準備
 
