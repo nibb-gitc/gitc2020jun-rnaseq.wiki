@@ -1,6 +1,6 @@
 ## 練習問題
 
-* [ex8](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex8) -- NGS基礎復習問題集 (2019)
+* [[ex8]] -- NGS基礎復習問題集 [Uchiyama]
 * [ex3](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex3) -- data import and visualization (2019)
 * [ex4](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex4/) -- MA plot (2019)
 * [ex16](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex16) -- Volcano plot (2019)
