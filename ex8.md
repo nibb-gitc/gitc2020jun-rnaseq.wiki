@@ -1,8 +1,9 @@
 # ex8: NGSの基本ツール、基本フォーマット、UNIX, R の復習
 
-[PDF版はこちら]
+[PDF版はこちら] <= 要修正
 
 先に ~/data/IU に移動せよ
+
 #### 1.	アダプター除去後の２つのリードファイル etec_1.cut.fq, etec_2.cut.fqを、それぞれ single end readのデータと見なしてマッピングし、paired endとしてマップした場合と比較してみよう。
 1. 	etec_1.cut.fq, etec_2.cut.fq をsingle end readのデータと見なしてbowtie2でetec をリファレンスとしてマッピングし、結果をファイルetec_bowtie2_single.sam に出力せよ。その際、リードファイルはカンマ区切りで複数指定できることを使え。
 1. 	出力ファイルの行数を、etec_bowtie2.samと比較せよ。
