@@ -6,6 +6,7 @@
 * [ex16](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex16) -- Volcano plot (2019)
 * [ex2](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex2) -- Transcript-based RNA-seq pipeline (mapping and counting) (2019)
 * [ex1](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex1) -- Genome-based RNA-seq pipeline (mapping and counting) (2019)
+* [[ex15]] -- IGV [Yamaguchi]
 * [ex5](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex5) -- edgeR (classic) (2019)
 * [ex12](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex12) -- [advanced] edgeR (linear model) (2019)
 * [[ex6]] -- clustering and PCA
