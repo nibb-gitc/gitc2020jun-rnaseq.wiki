@@ -50,13 +50,13 @@ data/
 
 transcript-base RNA-seq パイプラインで、referenceに何を使うかはとても重要です。ここでは、JGIのPhytozome (https://phytozome.jgi.doe.gov/pz/portal.html) が整理した、Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz をリファレンスとして使うことにします。１遺伝子につき代表的なスプライシングバリアントが１つ選ばれているので、得られた結果の解釈やその後の解析がgene単位でやりやすいためです。
 
-```sh
+```
 $ cp ~/data/EX/case1/Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz ./
 $ gunzip Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz
 ```
 解凍したreference transcript のファイルには幾つtranscriptが含まれているか確認しておきましょう。
 
-```sh
+```
 # 方法１
 $ grep "^>" Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa |wc
 
@@ -73,7 +73,7 @@ Six Illumina read files are saved in ~/data/IlluminaReads
 
 まずはlsコマンドでファイルサイズなどを確認
 
-```sh
+```
 $ ls -lh  data/IlluminaReads/
 total 486M
 -rw-r--r-- 1 shige analyins 77M Mar  1  2018 D1_R1.fastq
@@ -86,7 +86,7 @@ total 486M
 
 それぞれのファイルが何本のリードを含んでいるかを確認しておく。
 
-```bash
+```
 $ seqkit stats data/IlluminaReads/*fastq
 # => output
 file                            format  type  num_seqs     sum_len  min_len  avg_len  max_len
