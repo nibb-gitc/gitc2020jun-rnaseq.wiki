@@ -8,7 +8,9 @@ Copyright: Shuji Shigenobu <shige@nibb.ac.jp> (NIBB)
 
 transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。発現量推定と発現比較解析までのプロトコルを具体的なスクリプトやコマンドを追って説明する。
 
-実験デザイン：シロイヌナズナ _Arabidopsis thaliana_ を明条件(L)と暗条件(D)で育て、それぞれ3個体からRNAを抽出して (three biological replicates)、illumina TruSeq kitでRNA-seqライブラリを作製し、イルミナシーケンサーMiSeqでシーケンスした(片側76base シーケンス)。明暗 (L vs D) の条件の差で発現の異なる遺伝子を同定したい。
+実験デザイン：シロイヌナズナ _Arabidopsis thaliana_ を明条件(L)と暗条件(D)で育て、それぞれ3個体からRNAを抽出して (three biological replicates)、illumina TruSeq kitでRNA-seqライブラリを作製した（ライブラリの平均長は200bp、SD=±50bpであった）。それらを、イルミナシーケンサーMiSeqでシーケンスした(片側76base シーケンス)。明暗 (L vs D) の条件の差で発現の異なる遺伝子を同定したい。
+
+
 
 ```
 [Strategy]
@@ -119,21 +121,21 @@ $ salmon index -t Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa -i At
 例として、D1_R1.fastq　の処理の手順を示す。
 
 ```
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1_R1 -p 2 -r data/IlluminaReads/D1_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1 -p 2 -r data/IlluminaReads/D1_R1.fastq --fldMean 200 --fldSD 50
 ```
-outputs => salmon_out_D1_R1/
+outputs => salmon_out_D1/
 
 quant.sf が結果ファイル。中身を確認しておきましょう。
 
 D1_R1.fastq D2_R1.fastq D3_R1.fastq L1_R1.fastq L2_R1.fastq L3_R1.fastq ６つのシーケンスファイルすべてについて、同様にマッピングを行なう。
 
 ```
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1_R1 -p 2 -r data/IlluminaReads/D1_R1.fastq --fldMean 200 --fldSD 50
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D2_R1 -p 2 -r data/IlluminaReads/D2_R1.fastq --fldMean 200 --fldSD 50
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D3_R1 -p 2 -r data/IlluminaReads/D3_R1.fastq --fldMean 200 --fldSD 50
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L1_R1 -p 2 -r data/IlluminaReads/L1_R1.fastq --fldMean 200 --fldSD 50
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L2_R1 -p 2 -r data/IlluminaReads/L2_R1.fastq --fldMean 200 --fldSD 50
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L3_R1 -p 2 -r data/IlluminaReads/L3_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1 -p 2 -r data/IlluminaReads/D1_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D2 -p 2 -r data/IlluminaReads/D2_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D3 -p 2 -r data/IlluminaReads/D3_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L1 -p 2 -r data/IlluminaReads/L1_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L2 -p 2 -r data/IlluminaReads/L2_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L3 -p 2 -r data/IlluminaReads/L3_R1.fastq --fldMean 200 --fldSD 50
 ```
 
 # Differential expression analysis using edgeR
