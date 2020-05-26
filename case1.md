@@ -146,45 +146,59 @@ $ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L3 -p 2
 
 ```
 (使い方)
-$ruby merge_express_result.rb dir1 dir2 dir3 ...
+$ruby merge_salmon_quant.rb dir1 dir2 dir3 ...
+(dir1, dir2 はsalmonの出力ディレクトリ。それぞれ、quant.sf ファイルが含まれていることを前提としている)
 
-(例)
-$ruby merge_express_result.rb D1 D2 D3 L1 L2 L3 > express_est_count_merged.txt
+(今回のケースでの実行例)
+ruby merge_salmon_quant.rb salmon_out_D1 salmon_out_D2 salmon_out_D3 salmon_out_L1 salmon_out_L2 salmon_out_L3 > salmon_quant.txt
 ```
 
-## Scatter plot
+## Data check and scatter plot
 
-複雑な統計計算で発現変動解析をあれこれ行なう前に、scatter plotを描くなどの、簡単なデータチェックをしておく。
+複雑な統計計算で発現変動解析をあれこれ行なう前に、簡単なデータチェックをしておく。
 
 以下、R環境で。
 
 ```R
 > library(edgeR)
-> dat.tmp <- read.delim("express_est_count_merged.txt", comment.char="#", row.name=1)
+> dat <- read.delim("salmon_quant.txt", comment.char="#", row.name=1)
 
 > head(dat.tmp)
-             D1 D2 D3 L1 L2 L3 length
-c0_g1_i1     18  7 16 20 12  7   1278
-c0_g1_i2      0  0  0  0  0  0    222
-c10000_g1_i1  1  2  2  2  2  2    433
-c10000_g2_i1  3  0  1  0  2  1    414
-c10001_g1_i1  0  1  0  0  0  0    206
-c10001_g2_i1  0  1  0  0  1  2    290
+> head(dat)
+            salmon_out_D1 salmon_out_D2 salmon_out_D3 salmon_out_L1
+AT1G01010.1             6             5             5             0
+AT1G01020.1             2             3            10             4
+AT1G01030.1             2             2             0             0
+AT1G01040.2            11            22             9             8
+AT1G01050.1            22            17            12            35
+AT1G01060.1             0             1             2             1
+            salmon_out_L2 salmon_out_L3
+AT1G01010.1             4             1
+AT1G01020.1             2             8
+AT1G01030.1             0             5
+AT1G01040.2            10            10
+AT1G01050.1            28            15
+AT1G01060.1             0             1
 ```
 
-lengthカラムは邪魔なので除く。
+カラム名の"salmon_out_"が目障りなので削除して、D1, D2などの名前に変更する。
 
 ```R
-dat <- dat.tmp[-7]
+> new.colnames <- sub("salmon_out_", "", colnames(dat))
+> colnames(dat) <- new.colnames
 > head(dat)
-             D1 D2 D3 L1 L2 L3
-c0_g1_i1     18  7 16 20 12  7
-c0_g1_i2      0  0  0  0  0  0
-c10000_g1_i1  1  2  2  2  2  2
-c10000_g2_i1  3  0  1  0  2  1
-c10001_g1_i1  0  1  0  0  0  0
-c10001_g2_i1  0  1  0  0  1  2
+> head(dat)
+            D1 D2 D3 L1 L2 L3
+AT1G01010.1  6  5  5  0  4  1
+AT1G01020.1  2  3 10  4  2  8
+AT1G01030.1  2  2  0  0  0  5
+AT1G01040.2 11 22  9  8 10 10
+AT1G01050.1 22 17 12 35 28 15
 ```
+
+OK.
+
+scatter plot を描いてみよう
 
 ```R
 (example of scatter plot)
@@ -199,7 +213,7 @@ c10001_g2_i1  0  1  0  0  1  2
 > plot(dat$D1 + 1, dat$L1+1, log="xy")
 ```
 
-## edgeR: data import
+## edgeRData import
 
 ```R
 > library(edgeR)
@@ -231,17 +245,17 @@ L3     L   349357    1.1868267
 ## Differential expression analysis
 
 ```R
->D <- estimateCommonDisp(D)                # estimate common dispersion
+> D <- estimateCommonDisp(D)                # estimate common dispersion
 > D$common.dispersion
 [1] 0.05574236
 
->D <- estimateTagwiseDisp(D)               # estimate tagwise dispersion
+> D <- estimateTagwiseDisp(D)               # estimate tagwise dispersion
 > summary(D$tagwise.dispersion)
     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
 0.000871 0.000871 0.026900 0.059340 0.067680 1.029000 
 
->de <- exactTest(D, pair=c("D", "L"))      # significance test to find differentially expressed genes
->topTags(de)                               # view the most significant genes
+> de <- exactTest(D, pair=c("D", "L"))      # significance test to find differentially expressed genes
+> topTags(de)                               # view the most significant genes
 ```
 
 ```R
@@ -262,11 +276,11 @@ edgeRの command `decideTestsDGE`も便利。
 
 ```R
 使い方例
->summary(decideTestsDGE(de, p.value=0.01, lfc=1))
-         D+L
-Down     391
-NotSig 32361
-Up       702
+> summary(decideTestsDGE(de, p.value=0.01, lfc=1))
+         L-D
+Down     511
+NotSig 25981
+Up       924
 ```
 
 (edgeRのバージョンによって多少結果は異なる)。
@@ -284,60 +298,4 @@ MDS plotを行なうと、ライブラリ間の発現パターンの類似性を
 plotMDS(D)
 ```
 
-# Quick annotation of Trinity contigs using BLAST
 
-Trinityで得られたコンティグそれぞれがどのような遺伝子をコードしているだろうか？BLASTによる相同性検索はおおまかなアノテーションを行なうのに便利な手法である。ここでは、シロイヌナズナのタンパク質データベースを検索することにより、各コンティグがシロイヌナズナのどのタンパク質に対応するかを調べる。今回は、シロイヌナズナのシーケンスがqueryとなるので、シロイヌナズナのタンパク質データベースに対して検索をかけるとほぼ100％ヒットする。非モデル生物のde novo RNAseqでは、de novoアセンブリで得られたコンティグをqueryに、近縁種やモデル生物のタンパク質データベースや、nrデータベースに対して検索をかけることになる。 
-
-## Build BLAST DB
-
-国際コンソーシアムの運営するシロイヌナズナデータベース TAIRから、シロイヌナズナのタンパク質アミノ酸配列セットをダウンロードする。
-
-ダウンロード
-* ftp://ftp.arabidopsis.org/home/tair/Genes/TAIR10_genome_release/TAIR10_blastsets/TAIR10_pep_20110103_representative_gene_model_updated
-
-（このファイルは、~/data/EX/prac1/Data/ ディレクトリにもコピーしておきました）。
-
-ダウンロードしたファイルを''TAIR10.pep''の名前に変更。
-
-```
-$mv TAIR10_pep_20110103_representative_gene_model_updated TAIR10.pep
-```
-
-BLAST DBをビルド。
-```
-$ makeblastdb -in TAIR10.pep -dbtype prot -parse_seqids 
-```
-
-（BLAST検索例）
-
-```
-$ blastx -query Trinity.fasta -db TAIR10.pep -num_threads 8 -max_target_seqs 1 \
-       -evalue 1.0e-8 -outfmt 6 > blastx_results.txt
-```
-
-上の例では、トップヒットだけをテーブル形式で出力している。（計算に時間がかかるため、参考のため結果ファイルをDataディレクトリに保存しておいた。file name: blastx_results.txt）
-
-## Compile results
-
-モデル生物の場合、大半の遺伝子に詳細なアノテーションがついているので、それらの情報と紐づけするとさらに利便性は上がる。シロイヌナズナの場合、各遺伝子のfunctional annotationは以下のファイルにまとめられており、TAIRのウェブサイトからダウンロードすることができる。
-
-    ftp://ftp.arabidopsis.org/home/tair/Genes/TAIR10_genome_release/TAIR10_functional_descriptions
-
-これらの、DE analysis, annotation data, をひとつのテーブルにまとめると、見やすく、またさらなる下流解析を行なうのにも便利である。その処理には簡単なプログラミングが必要である。今回は、compile_results.rb (Scriptsディレクトリに含まれる) を使って下さい。
-
-今回は、compile_results.rb　スクリプトの5行目を、ダウンロードしたアノテーションファイル名に合わせて以下のように書き換える必要があります。
-
-```
-gene_annotation_file = "TAIR10_functional_descriptions"
-```
-
-使い方
-
-```
-$ruby compile_results.rb > result_merged.txt
-```
-
-結果をMS Excelで吟味しよう。 
-
-(例)
-<img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/result_merged_xlsx_and_tmp.png" width="480">
