@@ -12,11 +12,11 @@
 * [[ex9]] -- [advanced] Trinityによる de novo assembly
 * [ex10](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex10) -- Gene set analysis (2019)
 * [ex11](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex11) -- ErmineJ tutorial (2019)
-* [[ex14]] -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon
+* [[ex14]] -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon [revised]
 
 
 ## 実戦演習
 
-* [[case1]] -- transcript-based RNA-seq (Trinity/eXpress/edgeR workflow)
+* [[case1]] -- transcript-based RNA-seq (Trinity/eXpress/edgeR workflow) [全面改訂中 by shige]
 * [[case2]] -- genome-based RNA-seq analysis (HISAT2/StringTie/edgeR workflow)
 * [[case3]] -- transcript-based RNA-seq (Salmon/edgeR workflow)
