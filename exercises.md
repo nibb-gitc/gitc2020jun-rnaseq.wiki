@@ -9,7 +9,7 @@
 * [[ex15]] -- IGV [Yamaguchi working]
 * [ex5](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex5) -- edgeR (classic) (2019)
 * [ex12](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex12) -- [advanced] edgeR (linear model) (2019)
-* [[ex6]] -- clustering and PCA [Sato[
+* [[ex6]] -- clustering and PCA [Sato working]
 * [[ex9]] -- [advanced] Trinityによる de novo assembly
 * [ex10](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex10) -- Gene set analysis (2019)
 * [ex11](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex11) -- ErmineJ tutorial (2019)
