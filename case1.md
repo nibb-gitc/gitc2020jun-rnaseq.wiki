@@ -119,41 +119,22 @@ $ salmon index -t Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa -i At
 例として、D1_R1.fastq　の処理の手順を示す。
 
 ```
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1_R1 -p 2 -r data/IlluminaReads/D1_R1.fastq
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1_R1 -p 2 -r data/IlluminaReads/D1_R1.fastq --fldMean 200 --fldSD 50
 ```
+outputs => salmon_out_D1_R1/
+
+quant.sf が結果ファイル。中身を確認しておきましょう。
 
 D1_R1.fastq D2_R1.fastq D3_R1.fastq L1_R1.fastq L2_R1.fastq L3_R1.fastq ６つのシーケンスファイルすべてについて、同様にマッピングを行なう。
 
 ```
-$ bowtie2 -x Trinity.fasta -U IlluminaReads/D2_R1.fastq -p 8 -a -S D2.sam
-$ bowtie2 -x Trinity.fasta -U IlluminaReads/D3_R1.fastq -p 8 -a -S D3.sam
-$ bowtie2 -x Trinity.fasta -U IlluminaReads/L1_R1.fastq -p 8 -a -S L1.sam
-$ bowtie2 -x Trinity.fasta -U IlluminaReads/L2_R1.fastq -p 8 -a -S L2.sam
-$ bowtie2 -x Trinity.fasta -U IlluminaReads/L3_R1.fastq -p 8 -a -S L3.sam
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1_R1 -p 2 -r data/IlluminaReads/D1_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D2_R1 -p 2 -r data/IlluminaReads/D2_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D3_R1 -p 2 -r data/IlluminaReads/D3_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L1_R1 -p 2 -r data/IlluminaReads/L1_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L2_R1 -p 2 -r data/IlluminaReads/L2_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L3_R1 -p 2 -r data/IlluminaReads/L3_R1.fastq --fldMean 200 --fldSD 50
 ```
-samファイルの中身を確認する。
-
-## Abundance estimation using eXpress
-
-
-eXpress はSAM/BAM fileを読み込んで、コンティグごとにリードをカウントする。multiple mapなどのマッピング結果のあいまいさを考慮して、真のカウントをEMアルゴリズムで推定する。
-
-```
-$ express -o L1 Trinity.fasta L1.sam
-```
-L1.sam　の解析結果が、L1 ディレクトリ以下に保存される。`results.xprs` にカウント推定結果が出力されている。 
-
-多の5つのサンプルも同様に処理。
-
-```
-$ express -o L2 Trinity.fasta L2.sam
-$ express -o L3 Trinity.fasta L3.sam
-$ express -o D1 Trinity.fasta D1.sam
-$ express -o D2 Trinity.fasta D2.sam
-$ express -o D3 Trinity.fasta D3.sam
-```
-
-''results.xprs'' の中身を確認する。
 
 # Differential expression analysis using edgeR
 
