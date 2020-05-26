@@ -101,36 +101,25 @@ data/IlluminaReads/L2_R1.fastq  FASTQ   DNA    407,812  30,943,819       51     
 data/IlluminaReads/L3_R1.fastq  FASTQ   DNA    382,669  28,988,314       51     75.8       76
 ```
 
+## Mapping Illumina Reads to Reference and quantification 
 
-## Mapping Illumina Reads to Trinity contigs using bowtie2
+Salmon を使って、リードのマッピングとカウントを同時に行う。
 
-bowtie2 を使ってリードをTrinity.fasta にマッピングする。
+### Build salmon index
 
-### Build bowtie2 index
-
-まず、reference (Trinity.fasta) をindexing。この作業は一度やればよい。
-
-```
-$ bowtie2-build Trinity.fasta Trinity.fasta
-```
-
-### Mapping
-
+まず、reference をindexing。この作業は一度やればよい。
 
 ```
-$ bowtie2 -x Trinity.fasta -U IlluminaReads/D1_R1.fastq -p 8 -a -S D1.sam
+$ salmon index -t Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa -i At.reference_transcripts.salmon.idx -k 31
 ```
 
-bowtie2の実行が終わると、mapping rateなどのサマリーが表示されるので保存しておくとよいだろう。
 
-(例)
+### Mapping and quantification
+
+例として、D1_R1.fastq　の処理の手順を示す。
+
 ```
-382799 reads; of these:
-  382799 (100.00%) were unpaired; of these:
-    21064 (5.50%) aligned 0 times
-    322103 (84.14%) aligned exactly 1 time
-    39632 (10.35%) aligned >1 times
-94.50% overall alignment rate
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1_R1 -p 2 -r data/IlluminaReads/D1_R1.fastq
 ```
 
 D1_R1.fastq D2_R1.fastq D3_R1.fastq L1_R1.fastq L2_R1.fastq L3_R1.fastq ６つのシーケンスファイルすべてについて、同様にマッピングを行なう。
