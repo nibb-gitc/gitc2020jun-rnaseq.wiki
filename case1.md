@@ -11,7 +11,6 @@ transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。発
 実験デザイン：シロイヌナズナ _Arabidopsis thaliana_ を明条件(L)と暗条件(D)で育て、それぞれ3個体からRNAを抽出して (three biological replicates)、illumina TruSeq kitでRNA-seqライブラリを作製した（ライブラリの平均長は200bp、SD=±50bpであった）。それらを、イルミナシーケンサーMiSeqでシーケンスした(片側76base シーケンス)。明暗 (L vs D) の条件の差で発現の異なる遺伝子を同定したい。
 
 
-
 ```
 [Strategy]
 1. mapping reads to transcriptome reference and abundance estimation
@@ -28,27 +27,23 @@ transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。発
 
 本解析に必要なソフトウェアは以下の通り。
 
-* salmon, edgeR, 
+* salmon, R, edgeR, 
 
 ### Data set
-
+[~/data/EX/case1/]
 ```
-~/data/EX/case1/
-|-- Data
-|   |-- Trinity.fasta
-|   |-- blastx_results.txt
-|   `-- TAIR10_pep_20110103_representative_gene_model_updated
-|
-|-- IlluminaReads
-|   |-- D1_R1.fastq
-|   |-- D2_R1.fastq
-|   |-- D3_R1.fastq
-|   |-- L1_R1.fastq
-|   |-- L2_R1.fastq
-|   `-- L3_R1.fastq
-|-- Scripts
-|   |-- compile_results.rb
-|   `-- merge_express_results.rb
+data/
+└── EX
+    └── case1
+        ├── Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz
+        ├── IlluminaReads
+        │   ├── D1_R1.fastq
+        │   ├── D2_R1.fastq
+        │   ├── D3_R1.fastq
+        │   ├── L1_R1.fastq
+        │   ├── L2_R1.fastq
+        │   └── L3_R1.fastq
+        └── merge_salmon_quant.rb
 ```
 
 ## Prepare reference transcripts
@@ -142,7 +137,7 @@ $ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L3 -p 2
 
 ## Prepare count matrix
 
-このあとの解析がしやすいように、サンプルごとに別々のファイルに記録されているsalmonのカウントデータを、ひとつのファイルにまとめる。edgeRは、TPMでなくカウントデータを入力としなければいけない。それぞれの、quant.sf　ファイルの、NumReads カラムを抜き出す。この作業にはやや煩雑なテキストデータ処理を要するので、筆者が用意したRubyスクリプト`merge_express_results.rb`を使って欲しい。スクリプトは、~/data/EX/prac1/Scripts/ にある。
+このあとの解析がしやすいように、サンプルごとに別々のファイルに記録されているsalmonのカウントデータを、ひとつのファイルにまとめる。edgeRは、TPMでなくカウントデータを入力としなければいけない。それぞれの、quant.sf　ファイルの、NumReads カラムを抜き出す。この作業にはやや煩雑なテキストデータ処理を要するので、筆者が用意したRubyスクリプトmerge_salmon_quant.rb`を使って欲しい。スクリプトは、~/data/EX/case1/ にある。
 
 ```
 (使い方)
