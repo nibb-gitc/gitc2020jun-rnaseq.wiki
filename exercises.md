@@ -19,5 +19,5 @@
 ## 実戦演習
 
 * [[case1]] -- transcript-based RNA-seq (salmon/edgeR workflow) [renewal by shige, done]
-* [[case2]] -- genome-based RNA-seq analysis (HISAT2/StringTie/edgeR workflow)
+* [[case2]] -- genome-based RNA-seq analysis (HISAT2/StringTie/edgeR workflow) [Yamaguchi working]
 * [[case3]] -- transcript-based RNA-seq (Salmon/edgeR workflow)
