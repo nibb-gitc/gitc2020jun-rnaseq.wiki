@@ -69,4 +69,4 @@ library(edgeR)
 
 IGV (NGSデータ可視化ソフトウェア)実習は自身で用意しているパソコンを使って行います。
 
-* 用意したパソコンにIGVをインストールし、起動を確認せよ。
+* 用意したパソコンにIGVをインストールし、起動を確認せよ。詳細は、[セットアップのページ](https://github.com/nibb-gitc/gitc2020jun-rnaseq/wiki/setup#%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABpc%E3%81%AB%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を参照のこと。
