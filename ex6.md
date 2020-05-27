@@ -8,7 +8,7 @@
 ### 準備
 
 ```R
-library(colorspace)
+
 library(dendextend)
 library(gplots)
 
