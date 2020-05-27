@@ -64,3 +64,9 @@ library(edgeR)
 * 参考資料
     + [NGS基本データフォーマット（コーステキスト）](https://github.com/nibb-unix/gitc202002-unix/blob/master/documents/4_format.pdf)
     + [クオリティコントロールとNGS基本ツール（コーステキスト）](https://github.com/nibb-unix/gitc202002-unix/blob/master/documents/5_NGS.pdf)
+
+## IGV に関する宿題
+
+IGV (NGSデータ可視化ソフトウェア)実習は自身で用意しているパソコンを使って行います。
+
+* 用意したパソコンにIGVをインストールし、起動を確認せよ。
