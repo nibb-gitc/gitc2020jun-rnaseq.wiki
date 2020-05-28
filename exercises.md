@@ -7,7 +7,7 @@
 * [ex2](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex2) -- Transcript-based RNA-seq pipeline (mapping and counting) (2019)
 * [[ex1]] -- Genome-based RNA-seq pipeline (mapping and counting) [Yamaguchi working]
 * [[ex15]] -- IGV [Yamaguchi working]
-* [ex5](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex5) -- edgeR (classic) (2019)
+* [[ex5]] -- edgeR: Differential expression analysis (classic) [update by shige, working]
 * [ex12](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex12) -- [advanced] edgeR (linear model) (2019)
 * [[ex6]] -- clustering and PCA [Sato working]
 * [[ex9]] -- Trinityによる de novo assembly [revision by shige, done]
