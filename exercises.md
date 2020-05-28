@@ -11,7 +11,7 @@
 * [[ex6]] -- clustering and PCA [Sato done]
 * [[ex9]] -- Trinityによる de novo assembly [revision by shige, done]
 * [[ex10]] -- Gene set analysis [update by shige, done]
-* [[ex11]] -- GO enrichment analysis with ErmineJ [update by shige, working]
+* [[ex11]] -- GO enrichment analysis with ErmineJ [update by shige, done]
 * [[ex14]] -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon [revised]
 
 Notes: ex2 (old transcript-based pipeline) was deleted.
