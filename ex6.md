@@ -101,7 +101,7 @@ dev.off()
 #### 1. 主成分分析を行うpca関数を定義する。
 (pca関数はmultivariate_analysis_source.R の中で定義している。
  ここまでの作業をしていれば、source()コマンドで読み込み済み。
- http://aoki2.si.gunma-u.ac.jp/R/pca.htmlのpca関数を改変して使用している)
+ http://aoki2.si.gunma-u.ac.jp/R/pca.html のpca関数を改変して使用している)
 
 #### 2. 主成分分析を実行する。
 
@@ -146,8 +146,6 @@ Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_full.txt（484遺伝子x22遺伝�
 ## ex6-4
 __（発展問題: 教師ありクラスタリング手法であるk-means法はトレーニングコースでは解説していません）__
 coi1, dde2, jar1, jin1はジャスモン酸シグナル伝達経路、ein2-1, ein3はエチレンシグナル伝達経路、npr1-1, sid2-2はサリチル酸シグナル伝達経路に関わる遺伝子の変異体である。k-means法はデータをいくつのクラスターに分ければよいか見当が付いている場合によいクラスリング方法である。これらの変異体遺伝子発現プロファイルをk-means法を使って解析し、クラスター数の妥当性を考察せよ。kの数は3から始めなさい。同じ処理
-
-例　 
 ```R
 kmeans(t(inputMatrix), centers=3)$cluster
 ```
