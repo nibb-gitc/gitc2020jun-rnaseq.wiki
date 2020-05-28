@@ -22,7 +22,7 @@ inputMatrix <- read.delim(
 heatmapColors <- colorpanel(10, low="blue", mid="white", high="orange")
 ```
 ### 実行
-#### 1. ユークリッド距離、コサイン係数を使ったクラスタリング
+#### 1. ユークリッド距離、コサイン係数を使ったクラスタリング。コサイン係数は自作関数`cosine.table`を使って計算している。
 ``` R
 rowClusters1 <- hclust(
   as.dist( dist( as.matrix(inputMatrix) ) ) 
@@ -31,7 +31,7 @@ rowClusters2 <- hclust(
   as.dist( cosine.table( as.matrix( t(inputMatrix) ) ) )
 )
 ```
-
+#### 2. ユークリッド距離でのクラスタリング結果の可視化
 ``` R
 heatmap.2(as.matrix(inputMatrix), 
           Rowv=as.dendrogram(rowClusters1),
@@ -51,7 +51,7 @@ heatmap.2(as.matrix(inputMatrix),
 )
 ```
 
-#### 2. 次にコサイン係数（ベクトルの角度）を距離尺度としたヒートマップを描いてみる。コサイン係数は関数が無いので自作する。
+#### 3. 次にコサイン係数（ベクトルの角度）を距離尺度としたクラスタリング結果を可視化する。
 
 multivariate_analysis_source.R の中で定義してある。中身を確認してみよう。
 
