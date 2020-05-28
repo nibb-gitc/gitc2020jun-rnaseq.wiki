@@ -10,8 +10,8 @@
 * [ex12](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex12) -- [advanced] edgeR (linear model) (2019)
 * [[ex6]] -- clustering and PCA [Sato done]
 * [[ex9]] -- Trinityによる de novo assembly [revision by shige, done]
-* [[ex10]] -- Gene set analysis [update by shige, working]
-* [ex11](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex11) -- ErmineJ tutorial (2019)
+* [[ex10]] -- Gene set analysis [update by shige, done]
+* [[ex11]] -- GO enrichment analysis with ErmineJ [update by shige, working]
 * [[ex14]] -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon [revised]
 
 Notes: ex2 (old transcript-based pipeline) was deleted.
