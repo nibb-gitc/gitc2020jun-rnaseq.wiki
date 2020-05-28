@@ -102,7 +102,7 @@ contig数7413, N50=460bp であることがわかった。
 2) Trinityソフトウェアに含まれる　`TrinityStats.pl` でassembly 諸statisticsを計算。
 
 ```
-$ /bio/package/Trinityrnaseq/2.4.0/util/TrinityStats.pl Trinity.fasta
+$ /bio/package/Trinityrnaseq/2.9.1/util/TrinityStats.pl trinity_out_dir/Trinity.fasta
 ```
 
 結果例
@@ -110,36 +110,36 @@ $ /bio/package/Trinityrnaseq/2.4.0/util/TrinityStats.pl Trinity.fasta
 ################################
 ## Counts of transcripts, etc.
 ################################
-Total trinity 'genes': 	30066
-Total trinity transcripts:     	33454
-Percent GC: 43.07
+Total trinity 'genes':	7180
+Total trinity transcripts:	7413
+Percent GC: 44.84
 
 ########################################
 Stats based on ALL transcript contigs:
 ########################################
 
-       	Contig N10: 2321
-       	Contig N20: 1767
-       	Contig N30: 1467
-       	Contig N40: 1232
-       	Contig N50: 1026
+	Contig N10: 1271
+	Contig N20: 923
+	Contig N30: 720
+	Contig N40: 573
+	Contig N50: 460
 
-       	Median contig length: 482
-       	Average contig: 708.33
-       	Total assembled bases: 23696544
+	Median contig length: 302
+	Average contig: 416.64
+	Total assembled bases: 3088520
 
 
 #####################################################
 ## Stats based on ONLY LONGEST ISOFORM per 'GENE':
 #####################################################
 
-       	Contig N10: 2203
-       	Contig N20: 1710
-       	Contig N30: 1422
-       	Contig N40: 1188
-       	Contig N50: 979
+	Contig N10: 1238
+	Contig N20: 896
+	Contig N30: 692
+	Contig N40: 553
+	Contig N50: 439
 
-       	Median contig length: 453.5
-       	Average contig: 676.55
-       	Total assembled bases: 20341220
+	Median contig length: 298
+	Average contig: 408.05
+	Total assembled bases: 2929774
 ```
