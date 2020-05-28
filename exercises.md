@@ -3,8 +3,7 @@
 * [[ex8]] -- NGS基礎復習問題集 [Uchiyama working]
 * [[ex3]] -- data import and visualization [update by shige, done]
 * [[ex4]] -- MA plot [update by shige, done]
-* [[ex16]] -- Volcano plot [update by shige, working]
-* [ex2](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex2) -- Transcript-based RNA-seq pipeline (mapping and counting) (2019)
+* [[ex16]] -- Volcano plot [update by shige, done]
 * [[ex1]] -- Genome-based RNA-seq pipeline (mapping and counting) [Yamaguchi working]
 * [[ex15]] -- IGV [Yamaguchi working]
 * [[ex5]] -- edgeR: Differential expression analysis (classic) [update by shige, done]
@@ -15,6 +14,7 @@
 * [ex11](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex11) -- ErmineJ tutorial (2019)
 * [[ex14]] -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon [revised]
 
+Notes: ex2 (old transcript-based pipeline) was deleted.
 
 ## 実戦演習
 
