@@ -99,9 +99,9 @@ dev.off()
 同じデータセットを主成分分析を用いて解析しなさい。この演習ではPR-1(At2g14610)の主成分得点、npr1-1, sid2-2の負荷量などサリチル酸シグナル伝達経路に注目して主成分分析の結果を評価しなさい。
 
 #### 1. 主成分分析を行うpca関数を定義する。
- # pca関数はmultivariate_analysis_source.R の中で定義している。
- # ここまでの作業をしていれば、source()コマンドで読み込み済み。
- # http://aoki2.si.gunma-u.ac.jp/R/pca.htmlのpca関数を改変して使用している
+(pca関数はmultivariate_analysis_source.R の中で定義している。
+ ここまでの作業をしていれば、source()コマンドで読み込み済み。
+ http://aoki2.si.gunma-u.ac.jp/R/pca.htmlのpca関数を改変して使用している)
 
 #### 2. 主成分分析を実行する。
 
