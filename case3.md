@@ -10,7 +10,7 @@
 
 ## Data
 
-(ファイルは、~/data/EX/prac3 以下　にある)
+(ファイルは、~/data/EX/case3 以下　にある)
 
 
 Reference
@@ -26,10 +26,6 @@ Software
     salmon (installed)
     edgeR (installed)
 
-（注）トレーニングコースの演習用Macでsalmonを実行するためには、作業ディレクトリで以下のコマンドを実行する必要があります。（最初の一度で良い）。（他にインストールされているソフトウェアと必要とされるpythonのバージョンが異なるため）。
-```
-pyenv local miniconda3-4.3.30
-```
 
 ## Setup
 
@@ -149,7 +145,7 @@ tarsncrtip-base RNA-seq パイプラインで、referenceに何を使うかは�
 (https://phytozome.jgi.doe.gov/pz/portal.html) が整理した、Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz をリファレンスとして使うことにします。１遺伝子につき代表的なスプライシングバリアントが１つ選ばれているので、得られた結果の解釈やその後の解析がgene単位でやりやすいためです。
 
 ```
-cp ~/data/EX/prac3/JGI/Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz ./
+cp ~/data/EX/case3/JGI/Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz ./
 gunzip Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz
 ```
 
@@ -157,14 +153,16 @@ gunzip Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.gz
 
 ## Salmon: alignment-free quantification
 
-build reference index
+### build reference index
 ```
-salmon index -t Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa -i Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.salmon.idx --type quasi -k 31
+salmon index -t Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa -i Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.salmon.idx -k 31
 ```
+この作業は一度やればよい。case1でも同じリファレンスを使ったので、コピーしても良い。
 
-quantification
+### Mapping and quantification
 
 DRR168786の場合、
+
 ```
 salmon quant \
   -i Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.salmon.idx \
@@ -173,7 +171,19 @@ salmon quant \
   -o salmon_out_DRR168786
 ```
 
+[[case1]] と異なり、今回はpaired-end readsなので、オプションがいくつか異なる点に注意。
+
 9 reads 全て同様に解析する。
+
+手動で一つずつコマンドを実行しても良いが、以下のようなシェルスクリプトでまとめて実行すると便利だし、ファイル名のミスなどのヒューマンエラーも防げる
+
+```bash
+for n in DRR168786 DRR168787 DRR168788 DRR168789 DRR168790 DRR168791 DRR168792 DRR168793 DRR168794
+do 
+  salmon quant -i Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.salmon.idx -l A -1 ${n}_1.fastq -2 ${n}_2.fastq -o salmon_out_${n} > run_salmon_${n}.log 2>&1
+done
+```
+Results =>
 
 salmon_out_DRR168786
 salmon_out_DRR168787
