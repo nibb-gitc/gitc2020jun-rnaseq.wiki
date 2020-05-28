@@ -1,8 +1,8 @@
 ## 練習問題
 
 * [[ex8]] -- NGS基礎復習問題集 [Uchiyama working]
-* [[ex3]] -- data import and visualization [update by shige, working]
-* [ex4](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex4/) -- MA plot (2019)
+* [[ex3]] -- data import and visualization [update by shige, done]
+* [[ex4]] -- MA plot [update by shige, working]
 * [ex16](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex16) -- Volcano plot (2019)
 * [ex2](https://github.com/nibb-gitc/gitc2019mar-rnaseq/wiki/ex2) -- Transcript-based RNA-seq pipeline (mapping and counting) (2019)
 * [[ex1]] -- Genome-based RNA-seq pipeline (mapping and counting) [Yamaguchi working]
