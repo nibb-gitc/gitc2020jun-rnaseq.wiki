@@ -2,7 +2,7 @@
 
 この練習問題では、Genome-based RNA-seq pipelineの前半部分、つまりmapping and countingの過程を練習する。
 
-シロイヌナズナののRNA-seqを行った。ライブラリは1種類のみで、paird-end 101bpシークエンスを行った。これらのリードをシロイヌナズナゲノムにマッピングし、遺伝子ごとにカウントしたい。
+シロイヌナズナののRNA-seqを行った。ライブラリは1種類のみで、paird-end 76bpシークエンスを行った。これらのリードをシロイヌナズナゲノムにマッピングし、遺伝子ごとにカウントしたい。
 
 戦略：hisat2でgenomeリファレンスにsplice-awareなマッピング。counting はStringTie を使う。
 
@@ -137,10 +137,10 @@ $ samtools index 4D_rep1.sorted.bam
 StringTieにかけて発現のカウントを行う。ここでは用意したGTFに基づいてgene単位およびtranscript単位でのカウントを行う。
 
 ```
-$ stringtie -e -B -p 4 -G genes.gtf -o count_4D_rep1.gtf 4D_rep1.sort.bam
+$ stringtie -e -p 4 -G genes.gtf -o count_4D_rep1.gtf 4D_rep1.sort.bam
 
 ```
-* -e -Bを付けることで-Gで指定したgtfに記載のgene modelのみカウントし、後継解析に用いるカウント情報を記載した-oで指定するgtfファイルが出力される。
+* -eを付けることで-Gで指定したgtfに記載のgene modelのみカウントし、後継解析に用いるカウント情報を記載した-oで指定するgtfファイルが出力される。
 * -p は使うCPUコア数。使用するコンピュータにあわせて設定する。
 
 count_4D_rep1.gtf が結果ファイル。lessなどを用いて中身を確認しよう。
