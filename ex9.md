@@ -61,25 +61,43 @@ $ ln -s ../data/EX/case1/IlluminaReads/D1_R1.fastq
 ## Run Trinity
 
 ```
-Trinity --seqType fq --single L1_R1.fastq,D1_R1.fastq --CPU 4 --max_memory 10G > run_trinitity.log 2>&1
+Trinity --seqType fq --single L1_R1.fastq,D1_R1.fastq --CPU 4 --max_memory 10G > run_trinitity.log 2>&1 &
 ```
 
 * --CPU, --max_memory は実行するコンピュータの環境によって変更する。--CPUの引数の値を増やせば、計算に使うCPUが増え計算時間は短縮できる。ただし、今回の演習では、多数の受講生が同時に解析するので、決して4以上には増やさない事。ちなみにこの条件で、計算に約1時間かかる。
 
 （共有の大型計算機を使う際は、本来はジョブキューイングシステムを使って計算をするべきである。今回はトレーニングコース用に特別にログインノードで直接実行することを可とする。）
 
-Result: trinity_out_dir ディレクトリ以下。"Trinity.fasta" が最終的なアセンブル結果。
+上のコマンドでは、標準出力とエラー出力をまとめて　run_trinitity.log　に保存するように指定している。(> run_trinitity.log 2>&1 の部分)。より詳しく知りたい人は、標準出力、標準エラー、リダイレクトのキーワードでUNIX/Linuxのコマンドラインの基礎の書籍やオンラインリソースを調べて欲しい。一番最後の"&"はバックグラウンドで実行するためのおまじない。
 
-上のコマンドでは、標準出力とエラー出力をまとめて　run_trinitity.log　に保存するように指定している。(> run_trinitity.log 2>&1 の部分)。実行中に左記ログファイルの記録を追いかけながら見る為には tail -f を使う。
+実行中にログファイルの記録を追いかけながら見る為には tail -f を使う。
+
 ```
 $ tail -f run_trinitity.log
 ```
 
+Result => trinity_out_dir ディレクトリ以下。"Trinity.fasta" が最終的なアセンブル結果。
+
+
+
 ## Inspect results
+
+アセンブル結果、"Trinity.fasta"　を検証しよう。
 
 アセンブリの善し悪しを評価する為にはいくつかの指標がある。基本的なものでは、コンティグの数、総塩基数、平均長、N50など。論文では、遺伝子カタログの完全性の検証としてBUSCOなどが使われることが多い。
 
-1) コンティグの数がいくつあるか、UNIXのコマンドラインで調べよう。
+1) コンティグの数がいくつあるか、UNIXのコマンドラインで調べよう。(hint: grep, wc を使う)。seqkit statsも使える。
+
+```
+$ grep "^>" trinity_out_dir/Trinity.fasta |wc
+   7413   23636  369525
+
+$ seqkit stats -a trinity_out_dir/Trinity.fasta
+file                           format  type  num_seqs    sum_len  min_len  avg_len  max_len   Q1   Q2   Q3  sum_gap  N50  Q20(%)  Q30(%)
+trinity_out_dir/Trinity.fasta  FASTA   DNA      7,413  3,088,520      201    416.6    6,372  238  302  473        0  460       0       0
+```
+
+contig数7413, N50=460bp であることがわかった。
 
 2) Trinityソフトウェアに含まれる　`TrinityStats.pl` でassembly 諸statisticsを計算。
 
