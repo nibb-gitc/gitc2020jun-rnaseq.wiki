@@ -81,6 +81,7 @@ estimate dispersion
    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
  0.1173  0.1834  0.4728  1.0540  1.7400  3.7390 
 ```
+(注：edgeRのバージョンで値は少し異なる。)
 
 DE test
 
@@ -114,8 +115,8 @@ Dump the table into a text file
 ```
 もしくは、
 ```R
-> tmp <- topTags(de.tagwise, n=nrow(de.tagwise$table))
-> write.table(tmp$table, "de.tagwise2.txt", sep="\t", quote=F)
+> de.tagwise.sorted <- topTags(de.tagwise, n=nrow(de.tagwise$table))
+> write.table(de.tagwise.sorted$table, "de.tagwise2.txt", sep="\t", quote=F)
 ```
 後者はFDRの値も出力される。
 
@@ -140,10 +141,14 @@ plotSmear(D)
 example: fold-change > 10を抽出・カウント
 
 ```R
-> detab <- tmp$table
-# get fold-change > 10
+## 準備
+> de.tagwise.sorted <- topTags(de.tagwise, n=nrow(de.tagwise$table))
+> detab <- de.tagwise$table
+## get fold-change > 10
 > detab[detab$logFC > log2(10),]
+# => fold-change > 10のものが出力される。数だけ知りたい時は、
 > nrow(detab[detab$logFC > log2(10),])
+[1] 1062
 ```
 
 example: FC > 5 AND FDR < 0.01
