@@ -143,3 +143,5 @@ Stats based on ALL transcript contigs:
 	Average contig: 408.05
 	Total assembled bases: 2929774
 ```
+Trinityは複数のisoformが存在する場合別々のエントリーとして出力する。TrinityStats.pl　はgene levelと、(isoformw を区別した) transcript levelの集計結果を解析して表示してくれる。なお、gene <=> isoform の関係は、trinity_out_dir/Trinity.fasta.gene_trans_map　に保存されている。
+
