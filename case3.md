@@ -175,7 +175,13 @@ salmon quant \
 
 9 reads 全て同様に解析する。
 
-手動で一つずつコマンドを実行しても良いが、以下のようなシェルスクリプトでまとめて実行すると便利だし、ファイル名のミスなどのヒューマンエラーも防げる
+```
+salmon quant -i Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.salmon.idx -l A -1 DRR168786_1.fastq -2 DRR168786_2.fastq -o salmon_out_DRR168786
+salmon quant -i Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa.salmon.idx -l A -1 DRR168787_1.fastq -2 DRR168787_2.fastq -o salmon_out_DRR168787
+...
+``` 
+
+(option, advanced) 上記ように、手動で一つずつコマンドを実行しても良いが、以下のようなシェルスクリプトでまとめて実行すると便利だし、ファイル名のミスなどのヒューマンエラーも防げる
 
 ```bash
 for n in DRR168786 DRR168787 DRR168788 DRR168789 DRR168790 DRR168791 DRR168792 DRR168793 DRR168794
@@ -197,24 +203,25 @@ salmon_out_DRR168794
 
 の９つのディレクトリが生成されそれらの下にsalmonの結果が保存されたと仮定して、以降進める。
 
-次にedgeR解析に持っていくために、カウントデータを抽出して一つのテーブルにまとめたい。
-quant.sf ファイルのNumReadsカラムのデータが必要なデータ。このカラムだけを取り出して、一つのテーブルにまとめる。いろんな方法が可能である。参考までにRubyのスクリプトを用意しておいた。(https://github.com/nibb-gitc/gitc2019mar-rnaseq/tree/master/scripts)
+## Expression analysis using edgeR
+### Prepare count matrix
 
-* salmon_abundance_estimates_to_matrix.rb 
-* salmon_abundance_estimates_to_matrix.rb.conf.yml
+このあとの解析がしやすいように、サンプルごとに別々のファイルに記録されているsalmonのカウントデータを、ひとつのファイルにまとめる。edgeRは、TPMでなくカウントデータを入力としなければいけない。それぞれの、quant.sf　ファイルの、NumReads カラムを抜き出す。この作業にはやや煩雑なテキストデータ処理を要するので、筆者が用意したRubyスクリプトmerge_salmon_quant.rb`を使って欲しい。スクリプトは、~/data/EX/case1/ にある。
 
-```
-ruby salmon_abundance_estimates_to_matrix.rb salmon_abundance_estimates_to_matrix.rb.conf.yml > salmon.matrix.txt
-```
+(使い方)
+$ruby merge_salmon_quant.rb dir1 dir2 dir3 ...
+(dir1, dir2 はsalmonの出力ディレクトリ。それぞれ、quant.sf ファイルが含まれていることを前提としている)
 
-output: salmon.matrix.txt
+(今回のケースでの実行例)
+ruby merge_salmon_quant.rb salmon_out_DRR168786 salmon_out_DRR168787 salmon_out_DRR168788 salmon_out_DRR168789 salmon_out_DRR168790 salmon_out_DRR168791 salmon_out_DRR168792 salmon_out_DRR168793 salmon_out_DRR168794 >  salmon.quant.matrix.txt
+
+output: salmon.quant.matrix.txt
 ```
 (ヘッダ省略）
-# id    DRR168786       DRR168787       DRR168788       DRR168789       DRR168790       DRR168791
-       DRR168792       DRR168793       DRR168794
-AT1G01010.1     6.000   4.000   5.000   6.000   7.000   12.000  0.000   0.000   4.000
-AT1G01020.1     2.000   3.000   10.000  7.000   11.000  6.000   7.000   4.000   3.000
-AT1G01030.1     2.000   1.000   0.000   2.000   2.000   0.000   0.000   0.000   0.000
+id      salmon_out_DRR168786    salmon_out_DRR168787    salmon_out_DRR168788    salmon_out_DRR168789    salmon_out_DRR168790    salmon_out_DRR168791    salmon_out_DRR168792    salmon_out_DRR168793    salmon_out_DRR168794
+AT1G01010.1     5.000   5.000   5.000   6.000   7.000   11.000  0.000   0.000   4.000
+AT1G01020.1     2.000   3.000   9.000   6.000   10.000  5.000   6.000   4.000   2.000
+AT1G01030.1     2.000   2.000   0.000   2.000   2.000   0.000   0.000   0.000   0.000
 ...
 ```
 
@@ -239,12 +246,10 @@ library(gplots)
 
 ### Normalization
 
-
-
 [R]
 ```R
 library(edgeR)
-tab <- read.delim("salmon.matrix.txt", comment.char="#", row.names=1, head=F)
+tab <- read.delim("salmon.quant.matrix.txt", comment.char="#", row.names=1)
 colnames(tab) <- c("DRR168786", "DRR168787", "DRR168788", "DRR168789", "DRR168790", "DRR168791", "DRR168792", "DRR168793", "DRR168794")
 treat <-factor(c(rep("2D", 3), rep("4D", 3), rep("2D2L", 3)))
 treat <- relevel(treat, ref="2D")
