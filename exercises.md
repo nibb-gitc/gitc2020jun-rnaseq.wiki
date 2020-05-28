@@ -7,7 +7,7 @@
 * [[ex1]] -- Genome-based RNA-seq pipeline (mapping and counting) [Yamaguchi, done]
 * [[ex15]] -- IGV [Yamaguchi, done]
 * [[ex5]] -- edgeR: Differential expression analysis (classic) [update by shige, done]
-* [[ex12]] -- [advanced] edgeR (linear model) (2019)
+* [[ex12]] -- [advanced] edgeR (linear model) [update by shige, done]
 * [[ex6]] -- clustering and PCA [Sato done]
 * [[ex9]] -- Trinityによる de novo assembly [revision by shige, done]
 * [[ex10]] -- Gene set analysis [update by shige, done]
