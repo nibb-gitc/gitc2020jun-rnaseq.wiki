@@ -82,9 +82,14 @@ heatmap.2(
 ``` R
 
 rowDendrogramList <- dendlist(rowClusters1, rowClusters2)
-png("tanglegram_row.png", width=480*4, height=480*2, res=200)
-tanglegram(rowDendrogramList, common_subtrees_color_branches = TRUE, 
-columns_width= c(10,3,10), lab.cex=0.6, lwd=2, main_left="Euclidian", main_right="Cosine")
+png("tanglegram_row.png", 
+    width=480*4, height=480*2, res=200 # 適宜、図の大きさ・解像度はこれら３つの引数で調節する
+)
+tanglegram(
+  rowDendrogramList, 
+  common_subtrees_color_branches = TRUE, 
+  columns_width= c(10,3,10), lab.cex=0.6, lwd=2, 
+  main_left="Euclidian", main_right="Cosine")
 dev.off()
 ```
 
@@ -94,12 +99,9 @@ dev.off()
 同じデータセットを主成分分析を用いて解析しなさい。この演習ではPR-1(At2g14610)の主成分得点、npr1-1, sid2-2の負荷量などサリチル酸シグナル伝達経路に注目して主成分分析の結果を評価しなさい。
 
 #### 1. 主成分分析を行うpca関数を定義する。
-
-（出典：青木繁伸先生のwebsiteより、http://aoki2.si.gunma-u.ac.jp/R/pca.html )
-
-multivariate_analysis_source.R の中で定義してある。中身を確認してみよう。
-
-上で、source()コマンドで読み込み済み。
+ # pca関数はmultivariate_analysis_source.R の中で定義している。
+ # ここまでの作業をしていれば、source()コマンドで読み込み済み。
+ # http://aoki2.si.gunma-u.ac.jp/R/pca.htmlのpca関数を改変して使用している
 
 #### 2. 主成分分析を実行する。
 
@@ -111,7 +113,9 @@ PCAresults <- pca(inputMatrix)
 
 ``` R
 # 主成分得点（scores）から評価
-png("ex6-2_PCA_scores.png", width=480*7, height=480*4, res=200)
+png("ex6-2_PCA_scores.png", 
+     width=480*7, height=480*4, res=200 # 適宜、図の大きさ・解像度はこれら３つの引数で調節する
+)
 par(mfrow=c(4,7))
 for (kPC1 in 1:(ncol(inputMatrix)-1)){
     for (kPC2 in (kPC1+1):ncol(inputMatrix)){
@@ -122,7 +126,9 @@ for (kPC1 in 1:(ncol(inputMatrix)-1)){
 dev.off()
 
 # 因子負荷量（loadings）から評価
-png("ex6-2_PCA_loadings.png", width=480*7, height=480*4, res=200)
+png("ex6-2_PCA_loadings.png", 
+    width=480*7, height=480*4, res=200 # 適宜、図の大きさ・解像度はこれら３つの引数で調節する
+)
 par(mfrow=c(4,7))
 for (kPC1 in 1:(ncol(inputMatrix)-1)){
     for (kPC2 in (kPC1+1):ncol(inputMatrix)){
@@ -138,7 +144,7 @@ dev.off()
 Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_full.txt（484遺伝子x22遺伝子型の実データセット）を使って同じ解析をし、より複雑なデータセットを使った場合のクラスタリング結果の違いを検討しなさい。
 
 ## ex6-4
-__（発展問題: k-means法はトレーニングコースでは解説していません）__
+__（発展問題: 教師ありクラスタリング手法であるk-means法はトレーニングコースでは解説していません）__
 coi1, dde2, jar1, jin1はジャスモン酸シグナル伝達経路、ein2-1, ein3はエチレンシグナル伝達経路、npr1-1, sid2-2はサリチル酸シグナル伝達経路に関わる遺伝子の変異体である。k-means法はデータをいくつのクラスターに分ければよいか見当が付いている場合によいクラスリング方法である。これらの変異体遺伝子発現プロファイルをk-means法を使って解析し、クラスター数の妥当性を考察せよ。kの数は3から始めなさい。同じ処理
 
 例　 
