@@ -18,6 +18,6 @@ Notes: ex2 (old transcript-based pipeline) was deleted.
 
 ## 実戦演習
 
-* [[case1]] -- transcript-based RNA-seq (salmon/edgeR workflow) [renewal by shige, done]
+* [[case1]] -- transcript-based RNA-seq, pair-wise comparison. (salmon/edgeR ) [renewal by shige, done]
 * [[case2]] -- genome-based RNA-seq analysis (HISAT2/StringTie/edgeR workflow) [Yamaguchi working]
-* [[case3]] -- transcript-based RNA-seq (Salmon/edgeR workflow)
+* [[case3]] -- transcript-based RNA-seq, multivariate analysis of three samples including clustering (salmon/edgeR )
