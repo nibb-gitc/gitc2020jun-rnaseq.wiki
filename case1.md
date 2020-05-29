@@ -147,12 +147,18 @@ $ruby merge_salmon_quant.rb dir1 dir2 dir3 ...
 (今回のケースでの実行例)
 ruby merge_salmon_quant.rb salmon_out_D1 salmon_out_D2 salmon_out_D3 salmon_out_L1 salmon_out_L2 salmon_out_L3 > salmon_quant.txt
 ```
+=> salmon_quant.txt
 
 ## Data check and scatter plot
 
 複雑な統計計算で発現変動解析をあれこれ行なう前に、簡単なデータチェックをしておく。
 
-以下、R環境で。
+以下、R環境で。Rはローカル環境で実行するので、bias5上で得られた、salmon_quant.txt　ファイルをscpでローカルにコピーする必要がある。
+
+[from your computer]
+```
+$ scp USERNAME@bias5.nibb.ac.jp:
+```
 
 ```R
 > library(edgeR)
