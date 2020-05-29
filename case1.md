@@ -157,8 +157,6 @@ ruby merge_salmon_quant.rb salmon_out_D1 salmon_out_D2 salmon_out_D3 salmon_out_
 ```R
 > library(edgeR)
 > dat <- read.delim("salmon_quant.txt", comment.char="#", row.name=1)
-
-> head(dat.tmp)
 > head(dat)
             salmon_out_D1 salmon_out_D2 salmon_out_D3 salmon_out_L1
 AT1G01010.1             6             5             5             0
@@ -182,7 +180,7 @@ AT1G01060.1             0             1
 > new.colnames <- sub("salmon_out_", "", colnames(dat))
 > colnames(dat) <- new.colnames
 > head(dat)
-> head(dat)
+
             D1 D2 D3 L1 L2 L3
 AT1G01010.1  6  5  5  0  4  1
 AT1G01020.1  2  3 10  4  2  8
