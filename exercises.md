@@ -11,7 +11,7 @@
 * [[ex12]] -- [advanced] edgeR (linear model) [update by shige, done]
 * [[ex6]] -- clustering and PCA [Sato done]
 * [[ex9]] -- Trinity de novo assembly [revision by shige, done]
-* [[ex17]] -- Annotate Trinity assembly using BLAST [new by shige, working]
+* [[ex17]] -- Annotate Trinity assembly using BLAST [new by shige, done]
 * [[ex10]] -- Gene set analysis [update by shige, done]
 * [[ex11]] -- GO enrichment analysis with ErmineJ [update by shige, almost done]
 
