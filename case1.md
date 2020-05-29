@@ -74,7 +74,7 @@ Six Illumina read files are saved in ~/data/EX/case1/IlluminaReads
 まずはlsコマンドでファイルサイズなどを確認
 
 ```sh
-$ ls -lh  data/IlluminaReads/
+$ ls -lh  ~/data/EX/case1/IlluminaReads/
 total 486M
 -rw-r--r-- 1 shige analyins 77M Mar  1  2018 D1_R1.fastq
 -rw-r--r-- 1 shige analyins 68M Mar  1  2018 D2_R1.fastq
@@ -116,7 +116,7 @@ $ salmon index -t Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa -i At
 例として、D1_R1.fastq　の処理の手順を示す。
 
 ```
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1 -p 2 -r data//EX/case1/IlluminaReads/D1_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1 -p 2 -r data/EX/case1/IlluminaReads/D1_R1.fastq --fldMean 200 --fldSD 50
 ```
 outputs => salmon_out_D1/
 
