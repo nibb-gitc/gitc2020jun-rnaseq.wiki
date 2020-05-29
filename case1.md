@@ -23,6 +23,13 @@ transcript base のRNA-seq解析の基本的なパイプラインを学ぶ。発
 
 ## Setup
 
+bias5のLinux環境で作業する。bias5にsshでログインし、case1ディレクトリを作りその下で解析しよう。
+
+```
+$ mkdir case1
+$ cd case1
+```
+
 ### Software
 
 本解析に必要なソフトウェアは以下の通り。
@@ -157,7 +164,7 @@ ruby merge_salmon_quant.rb salmon_out_D1 salmon_out_D2 salmon_out_D3 salmon_out_
 
 [from your computer]
 ```
-$ scp USERNAME@bias5.nibb.ac.jp:
+$ scp USERNAME@bias5.nibb.ac.jp:case1/salmon_quant.txt ./
 ```
 
 ```R
