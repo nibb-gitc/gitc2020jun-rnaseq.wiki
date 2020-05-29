@@ -1,6 +1,6 @@
 ## 練習問題
 
-### NGS一般的な内容
+### NGS一般
 * [[ex8]] -- NGS基礎復習問題集 [Uchiyama working]
 * [[ex15]] -- IGV [Yamaguchi, done]
 
