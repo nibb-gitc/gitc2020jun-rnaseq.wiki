@@ -79,12 +79,13 @@ DRR168794	2D2L_rep3     2D2L
 それでは、sratoolkit を使ってこれらのNGSデータをダウンロードしよう。
 
 ```sh
-prefetch -v DRR168786
+prefetch DRR168786
 ```
 一括ダウンロードも可能
 ```
-prefetch -v DRR168787 DRR168788 DRR168789 DRR168790
+prefetch DRR168787 DRR168788 DRR168789 DRR168790
 ```
+prefetch に -p オプションをつけると進行の度合いが表示されるのでオススメです。
 
 sraフォーマットのファイルがダウンロードされる。ダウンロードされたファイルは、sratoolkitのデフォルト設定では、~/ncbi/public/sra に保存される。
 
