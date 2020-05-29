@@ -1,18 +1,20 @@
 ## 練習問題
 
 * [[ex8]] -- NGS基礎復習問題集 [Uchiyama working]
+* [[ex15]] -- IGV [Yamaguchi, done]
 * [[ex3]] -- data import and visualization [update by shige, done]
 * [[ex4]] -- MA plot [update by shige, done]
 * [[ex16]] -- Volcano plot [update by shige, done]
 * [[ex1]] -- Genome-based RNA-seq pipeline (mapping and counting) [Yamaguchi, done]
-* [[ex15]] -- IGV [Yamaguchi, done]
+* [[ex14]] -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon [revised]
 * [[ex5]] -- edgeR: Differential expression analysis (classic) [update by shige, done]
 * [[ex12]] -- [advanced] edgeR (linear model) [update by shige, done]
 * [[ex6]] -- clustering and PCA [Sato done]
-* [[ex9]] -- Trinityによる de novo assembly [revision by shige, done]
+* [[ex9]] -- Trinity de novo assembly [revision by shige, done]
+* [[ex17]] -- Annotate Trinity assembly using BLAST [new by shige, working]
 * [[ex10]] -- Gene set analysis [update by shige, done]
 * [[ex11]] -- GO enrichment analysis with ErmineJ [update by shige, almost done]
-* [[ex14]] -- Transcript-based RNA-seq pipeline: mapping-free pipeline using Salmon [revised]
+
 
 Notes: ex2 (old transcript-based pipeline) was deleted.
 
