@@ -69,7 +69,7 @@ Athaliana_....fa  FASTA   DNA     27,416  40,622,613       21  1,481.7   16,347
 ```
 ## Prepare Illumina read files
 
-Six Illumina read files are saved in ~/data/IlluminaReads
+Six Illumina read files are saved in ~/data/EX/case1/IlluminaReads
 
 まずはlsコマンドでファイルサイズなどを確認
 
@@ -87,15 +87,15 @@ total 486M
 それぞれのファイルが何本のリードを含んでいるかを確認しておく。
 
 ```bash
-$ seqkit stats data/IlluminaReads/*fastq
+$ seqkit stats ~/data/EX/case1/IlluminaReads/*fastq
 # => output
 file                            format  type  num_seqs     sum_len  min_len  avg_len  max_len
-data/IlluminaReads/D1_R1.fastq  FASTQ   DNA    382,799  29,047,372       51     75.9       76
-data/IlluminaReads/D2_R1.fastq  FASTQ   DNA    336,384  25,474,502       51     75.7       76
-data/IlluminaReads/D3_R1.fastq  FASTQ   DNA    436,695  33,107,457       51     75.8       76
-data/IlluminaReads/L1_R1.fastq  FASTQ   DNA    485,913  36,864,248       51     75.9       76
-data/IlluminaReads/L2_R1.fastq  FASTQ   DNA    407,812  30,943,819       51     75.9       76
-data/IlluminaReads/L3_R1.fastq  FASTQ   DNA    382,669  28,988,314       51     75.8       76
+data/EX/case1/IlluminaReads/D1_R1.fastq  FASTQ   DNA    382,799  29,047,372       51     75.9       76
+data/EX/case1/IlluminaReads/D2_R1.fastq  FASTQ   DNA    336,384  25,474,502       51     75.7       76
+data/EX/case1/IlluminaReads/D3_R1.fastq  FASTQ   DNA    436,695  33,107,457       51     75.8       76
+data/EX/case1/IlluminaReads/L1_R1.fastq  FASTQ   DNA    485,913  36,864,248       51     75.9       76
+data/EX/case1/IlluminaReads/L2_R1.fastq  FASTQ   DNA    407,812  30,943,819       51     75.9       76
+data/EX/case1/IlluminaReads/L3_R1.fastq  FASTQ   DNA    382,669  28,988,314       51     75.8       76
 ```
 
 ## Mapping Illumina Reads to Reference and quantification 
@@ -116,7 +116,7 @@ $ salmon index -t Athaliana_167_TAIR10.transcript_primaryTranscriptOnly.fa -i At
 例として、D1_R1.fastq　の処理の手順を示す。
 
 ```
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1 -p 2 -r data/IlluminaReads/D1_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1 -p 2 -r data//EX/case1/IlluminaReads/D1_R1.fastq --fldMean 200 --fldSD 50
 ```
 outputs => salmon_out_D1/
 
@@ -125,12 +125,12 @@ quant.sf が結果ファイル。中身を確認しておきましょう。
 D1_R1.fastq D2_R1.fastq D3_R1.fastq L1_R1.fastq L2_R1.fastq L3_R1.fastq ６つのシーケンスファイルすべてについて、同様にマッピングを行なう。
 
 ```
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1 -p 2 -r data/IlluminaReads/D1_R1.fastq --fldMean 200 --fldSD 50
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D2 -p 2 -r data/IlluminaReads/D2_R1.fastq --fldMean 200 --fldSD 50
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D3 -p 2 -r data/IlluminaReads/D3_R1.fastq --fldMean 200 --fldSD 50
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L1 -p 2 -r data/IlluminaReads/L1_R1.fastq --fldMean 200 --fldSD 50
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L2 -p 2 -r data/IlluminaReads/L2_R1.fastq --fldMean 200 --fldSD 50
-$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L3 -p 2 -r data/IlluminaReads/L3_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D1 -p 2 -r data/EX/case1/IlluminaReads/D1_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D2 -p 2 -r data/EX/case1/IlluminaReads/D2_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_D3 -p 2 -r data/EX/case1/IlluminaReads/D3_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L1 -p 2 -r data/EX/case1/IlluminaReads/L1_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L2 -p 2 -r data/EX/case1/IlluminaReads/L2_R1.fastq --fldMean 200 --fldSD 50
+$ salmon quant -i At.reference_transcripts.salmon.idx -l A -o salmon_out_L3 -p 2 -r data/EX/case1/IlluminaReads/L3_R1.fastq --fldMean 200 --fldSD 50
 ```
 
 # Differential expression analysis using edgeR
