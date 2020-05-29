@@ -27,6 +27,7 @@
   * ErmineJ
     * https://erminej.msl.ubc.ca/download/
     * 起動のためには別途 Java（Java8以上）をインストールする必要があります。
+    * 環境構築及び起動確認の方法については[こちら](https://github.com/nibb-gitc/gitc2020jun-rnaseq/wiki/setup_ermineJ)をご覧ください。
   * 表計算ソフトウェア（必須ではありません）
     * データの閲覧にのみ使用します。
     * Excel, OpenOffice Calc, Numbers など何を使用しても構いません。
