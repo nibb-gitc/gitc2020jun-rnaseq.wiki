@@ -191,7 +191,7 @@ do
 done
 ```
 Results =>
-
+```
 salmon_out_DRR168786
 salmon_out_DRR168787
 salmon_out_DRR168788
@@ -201,22 +201,25 @@ salmon_out_DRR168791
 salmon_out_DRR168792
 salmon_out_DRR168793
 salmon_out_DRR168794
-
+```
 の９つのディレクトリが生成されそれらの下にsalmonの結果が保存されたと仮定して、以降進める。
 
 ## Expression analysis using edgeR
 ### Prepare count matrix
 
-このあとの解析がしやすいように、サンプルごとに別々のファイルに記録されているsalmonのカウントデータを、ひとつのファイルにまとめる。edgeRは、TPMでなくカウントデータを入力としなければいけない。それぞれの、quant.sf　ファイルの、NumReads カラムを抜き出す。この作業にはやや煩雑なテキストデータ処理を要するので、筆者が用意したRubyスクリプトmerge_salmon_quant.rb`を使って欲しい。スクリプトは、~/data/EX/case1/ にある。
+このあとの解析がしやすいように、サンプルごとに別々のファイルに記録されているsalmonのカウントデータを、ひとつのファイルにまとめる。edgeRは、TPMでなくカウントデータを入力としなければいけない。それぞれの、quant.sf　ファイルの、NumReads カラムを抜き出す。この作業にはやや煩雑なテキストデータ処理を要するので、筆者が用意したRubyスクリプト([[case1]]でも利用)、merge_salmon_quant.rbを使って欲しい。スクリプトは、~/data/EX/case1/ にある。
 
+```
 (使い方)
 $ruby merge_salmon_quant.rb dir1 dir2 dir3 ...
 (dir1, dir2 はsalmonの出力ディレクトリ。それぞれ、quant.sf ファイルが含まれていることを前提としている)
 
 (今回のケースでの実行例)
 ruby merge_salmon_quant.rb salmon_out_DRR168786 salmon_out_DRR168787 salmon_out_DRR168788 salmon_out_DRR168789 salmon_out_DRR168790 salmon_out_DRR168791 salmon_out_DRR168792 salmon_out_DRR168793 salmon_out_DRR168794 >  salmon.quant.matrix.txt
+```
 
 output: salmon.quant.matrix.txt
+
 ```
 (ヘッダ省略）
 id      salmon_out_DRR168786    salmon_out_DRR168787    salmon_out_DRR168788    salmon_out_DRR168789    salmon_out_DRR168790    salmon_out_DRR168791    salmon_out_DRR168792    salmon_out_DRR168793    salmon_out_DRR168794
