@@ -1,7 +1,7 @@
 ## 練習問題
 
 ### NGS一般
-* [[ex8]] -- NGS基礎復習問題集 [Uchiyama working]
+* [[ex8]] -- NGS基礎復習問題集 [Uchiyama, done]
 * [[ex15]] -- IGV [Yamaguchi, done]
 
 ### RNA-seq基礎
