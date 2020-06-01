@@ -1,6 +1,6 @@
 # ex8: NGSの基本ツール、基本フォーマット、UNIX, R の復習
 
-[PDF版はこちら] <= 要修正
+[PDF版はこちら](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NGS_advanced.pdf)
 
 先に ~/data/IU に移動せよ
 
