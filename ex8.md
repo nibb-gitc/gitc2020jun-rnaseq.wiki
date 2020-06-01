@@ -156,9 +156,15 @@ etec_bowtie2_X200.sam (以下X200と呼ぶ)とで異なる行について、一�
 `$ awk '{print $16}' sox6.gtf | sort -u | wc`
 
 #### 7.
-1. `[bias5]$ samtools stats etec_bowtie2_sorted.bam | grep ^COV | cut -f2- > etec_bowtie2_cov.txt`
-1. `[local]$ scp USERNAME@bias5.nibb.ac.jp:data/IU/etec_bowtie2_cov.txt .`  （USERNAMEは自分のユーザ名を入れる）
-1. Rを立ち上げて以下のコマンドを実行する。
+1. bias5上で実行 
+
+       [bias5]$ samtools stats etec_bowtie2_sorted.bam | grep ^COV | cut -f2- > etec_bowtie2_cov.txt
+
+1. ローカル計算機で実行
+
+       [local]$ scp USERNAME@bias5.nibb.ac.jp:data/IU/etec_bowtie2_cov.txt .  （USERNAMEは自分のユーザ名を入れる）
+
+1. ローカル計算機でRを立ち上げて以下を実行する。
 
        > setwd("DIRECTORY")　　（DIRECTORYはファイルを転送したディレクトリ名を入れる）
        > cov <- read.table("etec_bowtie2_cov.txt", sep="\t", header=FALSE) 
