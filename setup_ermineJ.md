@@ -2,9 +2,16 @@ ErmineJの実行にはお使いのマシンにJava Runtime Environmenがイン�
 macOSおよびwindowsでのermineJの環境構築・利用方法をまとめました。
 
 # macOS の場合：
-[ErmineJのHP](http://erminej.chibi.ubc.ca/download/) から、WebStart でErmineJを起動する。(Run ermineJ now with WebstartセクションのClick "here" をクリック; セキュリティ等の理由で自動で起動しない場合は、Controlキーを押しながら起動。)
+* [ErmineJのHP](http://erminej.chibi.ubc.ca/download/) から、WebStart でErmineJを起動する。(Run ermineJ now with WebstartセクションのClick "here" をクリック; セキュリティ等の理由で自動で起動しない場合は、Controlキーを押しながら起動。)
 
-上記の方法で起動しない場合。HPからMac用のアプリケーションをダウンロードし、インストールする。ダブルクリックして起動。セキュリティ等の理由でOS側から起動が拒絶される場合は、Controlキーを押しながら起動。
+* 上記の方法で起動しない場合。HPからMac用のアプリケーションをダウンロードし、インストールする。ダブルクリックして起動。セキュリティ等の理由でOS側から起動が拒絶される場合は、Controlキーを押しながら起動。
+
+* MacOS + OpenJDK最新版 を使っていて、ErmineJ が「JRELoadError」で起動しない場合、
+1. [ErmineJのHP](http://erminej.chibi.ubc.ca/download/) から、Generic bundle をダウンロードして解凍
+1. ターミナルで、```export ERMINEJ_HOME=/your_path/ermineJ-3.1.2```
+1. ```export JAVA_HOME=/your_path_jdk/jdk-14.0.1.jdk/Contents/Home```
+1. ```bash ${ERMINEJ_HOME}/bin/ermineJ.sh -G```
+    * export で行った環境設定は、ログアウト（再起動）すると無効になる。恒常的に設定する場合は、.bash_profile 内に記述すること
 
 
 # Windows の場合：
