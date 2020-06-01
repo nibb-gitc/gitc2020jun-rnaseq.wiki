@@ -47,7 +47,27 @@
 1.	このトランスクリプトに関する情報の各行を、開始位置（リファレンス配列上左端の位置）が転写される向きの順に並ぶように並べ替えよ。
 1. 	このトランスクリプトのCDSの長さの和を計算せよ。
 1. 	sox6.gtfには何種類のトランスクリプトが含まれているか。（ヒント：transcript_id のカラムを抜き出し、ユニークな行の数を数える。ユニークな行はsort -u を用いて抽出できる）
- 
+
+#### 7. リモート計算機上で得られた結果をローカル計算機に転送し、ローカル上で解析を行う練習をしよう。以下を順に実行せよ。
+1. samtools stats コマンドは、BAMファイルから様々な統計情報を取り出すことができる。このコマンドを etec_bowtie2_sorted.bam に対して実行し、結果をlessで見てみよう。この結果には様々な情報が含まれているが、行の先頭の文字列で情報を区別して取り出すことができるようになっている。ここでは先頭が COV で始まる　coverage（リファレンス配列の各位置にリードが何重にマップされたか）の分布の情報を取り出そう。Unixコマンドを使った取り出し方は、結果ファイルの中に書かれている。この結果をetec_bowtie2_cov.txtというファイルに保存しよう。
+
+1. 次に、これをscpを使ってローカルの計算機に転送しよう。新しいターミナルを開き、必要に応じてディレクトリを作ってそこに移動する。scpコマンドで、bias5上のファイル（ホームディレクトリからのパスで指定）をカレントディレクトリ(.)に転送する。
+
+1. Rを立ち上げて、転送したファイルを読み込み、２カラム目(coverage)と３カラム目(position数)のプロットを作成しよう。プロットのtypeはlineで、Y軸は対数をとって表示すること。
+
+#### 8. qsubコマンドを使って、BIASシステムのクラスター計算機上でジョブを実行してみよう。これが本システムにおける本来の使い方である。以下を順に実行せよ。
+1. エディタを使って以下のスクリプト(exec_bowtie2.sh)を作成する。
+
+       #!/bin/sh
+       #PBS -l ncpus=4
+       cd ${PBS_O_WORKDIR}
+       bowtie2 -p ${NCPUS} -x etec -l etec_1.cut.fq -2 etec_2.cut.fq -S etec_bowtie2_2.sam
+
+2. qsubで実行する。
+
+       $ qsub exec_bowtie2.sh
+
+3. `qstat -u ユーザ名` を実行する。何も出力されなければ、ジョブは終了している。
 
 ### 解答
 
@@ -134,3 +154,13 @@ etec_bowtie2_X200.sam (以下X200と呼ぶ)とで異なる行について、一�
 
 5)  4種類<br>
 `$ awk '{print $16}' sox6.gtf | sort -u | wc`
+
+#### 7.
+1. `[bias5]$ samtools stats etec_bowtie2_sorted.bam | grep ^COV | cut -f2- > etec_bowtie2_cov.txt`
+1. `[local]$ scp USERNAME@bias5.nibb.ac.jp:data/IU/etec_bowtie2_cov.txt .`  （USERNAMEは自分のユーザ名を入れる）
+1. Rを立ち上げて以下のコマンドを実行する。
+
+       > setwd("DIRECTORY")　　（DIRECTORYはファイルを転送したディレクトリ名を入れる）
+       > cov <- read.table("etec_bowtie2_cov.txt", sep="\t", header=FALSE) 
+       > plot(cov[,2], cov[,3], type="l", log="y", xlab="coverage", ylab="number of positions")
+
