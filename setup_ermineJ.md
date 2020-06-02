@@ -9,7 +9,7 @@ macOSおよびwindowsでのermineJの環境構築・利用方法をまとめま�
 * MacOS + OpenJDK最新版 を使っていて、ErmineJ が「JRELoadError」で起動しない場合、
 1. [ErmineJのHP](http://erminej.chibi.ubc.ca/download/) から、Generic bundle をダウンロードして解凍
 1. ターミナルで、```export ERMINEJ_HOME=/your_path/ermineJ-3.1.2```  （your_path はお手元のermineJ-3.1.2を解凍したパスに読み替えてください）
-1. ```export JAVA_HOME=/your_path_jdk/jdk-14.0.1.jdk/Contents/Home```
+1. ```export JAVA_HOME=/your_path_openjdk/jdk-14.0.1.jdk/Contents/Home```
 1. ```bash ${ERMINEJ_HOME}/bin/ermineJ.sh -G```
     * export で行った環境設定は、ログアウト（再起動）すると無効になる。恒常的に設定する場合は、.bash_profile 内に記述すること
 
