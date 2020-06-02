@@ -14,6 +14,7 @@
 ```
 $ scp –r courseXX@bias5.nibb.ac.jp:data ./  
 ```
+* tips: 途中で回線が切れたりしてもコマンドが停止しないように、nohup コマンドを使うと良い。nohup scp ...
 
 方法２　以下のサイトからダウンロード
 
