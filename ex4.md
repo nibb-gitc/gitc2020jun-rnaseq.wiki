@@ -13,7 +13,7 @@ R, G ２つのサンプルを比較していると仮定する。
 
 intensity はRNAseq の場合、TPMやRPKM/FPKMなどが使われる。
 
-## Make MA Plot
+## Make an MA Plot
 
 R環境で、''arab2.txt'' のMA plotを書いてみよう。(ex3によってデータを変数datに読み込み済とする)
 
