@@ -16,7 +16,7 @@ macOSおよびwindowsでのermineJの環境構築・利用方法をまとめま�
 #### OpenJDKを入れた覚えがないが、ErmineJ が「JRELoadError」で起動しない場合、
 1. [ErmineJのHP](http://erminej.chibi.ubc.ca/download/) から、Generic bundle をダウンロードして解凍
 1. ターミナルで、```export ERMINEJ_HOME=/your_path/ermineJ-3.1.2```  （your_path はお手元のermineJ-3.1.2を解凍したパスに読み替えてください）
-1. [java.com](https://www.java.com/ja/download/mac_download.jsp) から Java をダウンロードしてインストール（ライセンス形態を必ず確認してください）
+1. [java.com](https://www.java.com/ja/download/mac_download.jsp) または、[oracle.com](https://www.oracle.com/java/technologies/javase-downloads.html) から Java をダウンロードしてインストール（ライセンス形態を必ず確認してください）
 1. ターミナルで　```/usr/libexec/java_home``` を実行し、表示されたディレクトリを JAVA_HOME として設定する ↓
 1. ```export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-14.0.1.jdk/Contents/Home```
 1. ```bash ${ERMINEJ_HOME}/bin/ermineJ.sh -G```
