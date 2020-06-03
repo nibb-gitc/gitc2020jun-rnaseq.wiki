@@ -33,7 +33,7 @@
 * [NGS 基本フォーマットとツール 復習と補足](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NGS_advanced.pdf)
 * [NGS 基本ツール：IGV](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NGS_IGV.pdf)
 * [RNA-seq の解析パイプライン：基礎](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC200604-RNAseqPLbasic.pdf)
-* [RNA-seq：トランスクリプトベース](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC2006-RNAseqTranscriptBased.pdf)　[要修正]
+* [RNA-seq：トランスクリプトベース](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC2006-RNAseqTranscriptBased.pdf)
 * [RNA-seq：ゲノムベース](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/RNA-Seq%20genome%20base.pdf)
 * [多変量解析](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NIBB_training_course_2020Jul_MS_p-h_v1.pdf)
 * [多変量解析(補足資料)](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NIBB_training_course_2020Jul_MS1_v0_design-contrast_matrix.key.pdf)
