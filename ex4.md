@@ -2,7 +2,7 @@
 
 MA plot は2グループの遺伝子発現を視覚化する便利な散布図である。マイクロアレイ解析でもRNAseq解析でも頻用される。
 
-[Definition of M & A]
+## Definition of M & A
 
 R, G ２つのサンプルを比較していると仮定する。
 
@@ -12,6 +12,8 @@ R, G ２つのサンプルを比較していると仮定する。
   * A = log(sqrt(intensityR * intensityG)) 
 
 intensity はRNAseq の場合、TPMやRPKM/FPKMなどが使われる。
+
+## Make MA Plot
 
 R環境で、''arab2.txt'' のMA plotを書いてみよう。(ex3によってデータを変数datに読み込み済とする)
 
