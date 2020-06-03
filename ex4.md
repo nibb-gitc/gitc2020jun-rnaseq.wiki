@@ -4,10 +4,14 @@ MA plot は2グループの遺伝子発現を視覚化する便利な散布図�
 
 [Definition of M & A]
 
+R, G ２つのサンプルを比較していると仮定する。
+
 * M: log of the ratio = 発現量の比
-  * M = log(intensityB / intensityA)
+  * M = log(intensityR / intensityG)
 * A: intensity average of log intensity = 発現量の相乗平均
-  * A = log(sqrt(intensityA * intensityB)) 
+  * A = log(sqrt(intensityR * intensityG)) 
+
+intensity はRNAseq の場合、TPMやRPKM/FPKMなどが使われる。
 
 R環境で、''arab2.txt'' のMA plotを書いてみよう。(ex3によってデータを変数datに読み込み済とする)
 
