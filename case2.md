@@ -45,7 +45,7 @@ $ cd case2
 
 ### Sequence reads
 
-''less'' などのコマンドで、 2D_ref1_R1.fastq の内容を確認する。
+''less'' などのコマンドで、 2D_rep1_R1.fastq の内容を確認する。
 
 注）Pre-processing済みであることが分かる。
 
