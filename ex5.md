@@ -143,7 +143,7 @@ example: fold-change > 10を抽出・カウント
 ```R
 ## 準備
 > de.tagwise.sorted <- topTags(de.tagwise, n=nrow(de.tagwise$table))
-> detab <- de.tagwise$table
+> detab <- de.tagwise.sorted$table
 ## get fold-change > 10
 > detab[detab$logFC > log2(10),]
 # => fold-change > 10のものが出力される。数だけ知りたい時は、
