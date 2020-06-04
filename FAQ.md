@@ -8,7 +8,7 @@
 
 ### data以下のファイルを消してしまった、改変してしまった。復活したい。
 
-方法１）bias5の講師用のホームディレクトリにオリジナルデータがあります。講師用のホームは、/home/courset1 です。
+（方法１）bias5の講師用のホームディレクトリにオリジナルデータがあります。講師用のホームは、/home/courset1 です。
 
 例　IU/etec_1.fq を復活させる場合。
 
@@ -16,7 +16,7 @@
 $ cp /home/courset1/data/IU/etec_1.fq ./
 ```
 
-方法２）フルのデータセットは以下からダウンロードできるのでそこから復活する。
+（方法２）フルのデータセットは以下からダウンロードできるのでそこから復活する。
 
   * http://www.nibb.ac.jp/cproom/gitc/nibb_gitc_rnaseq_20200604.tar.gz
 
@@ -29,6 +29,12 @@ $ tar xzvf nibb_gitc_rnaseq_20200604.tar.gz
 ```
 downloadディレクトリ以下にオリジナルのdataディレクトリが解凍されます。
 
+（方法３）rsyncを使う。
 
+rsyncは途中でコピーが止まった場合、再開(resume）できるのがメリット。
+
+```
+$ rsync -avH couseXX@bias5.nibb.ac.jp:data ./
+```
 
 
