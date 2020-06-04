@@ -27,6 +27,8 @@ $ cd download
 $ wget http://www.nibb.ac.jp/cproom/gitc/nibb_gitc_rnaseq_20200604.tar.gz
 $ tar xzvf nibb_gitc_rnaseq_20200604.tar.gz
 ```
+downloadディレクトリ以下にオリジナルのdataディレクトリが解凍されます。
+
 
 
 
