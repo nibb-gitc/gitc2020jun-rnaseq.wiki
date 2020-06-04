@@ -14,6 +14,8 @@
 
 * [[接続確認|connection-test]] 
 
+* [オンラインマニュアル|manual]
+
 
 ## 宿題
 
