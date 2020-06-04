@@ -33,6 +33,7 @@
 
 * [RNA-seq 入門 概論](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC2006-overview_HO.pdf)
 * [NGS 基本フォーマットとツール 復習と補足](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NGS_advanced.pdf)
+    * 回答
 * [NGS 基本ツール：IGV](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NGS_IGV.pdf)
 * [RNA-seq の解析パイプライン：基礎](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC200604-RNAseqPLbasic.pdf)
 * [RNA-seq：トランスクリプトベース](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC2006-RNAseqTranscriptBased.pdf)
