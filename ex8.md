@@ -61,7 +61,7 @@
        #!/bin/sh
        #PBS -l ncpus=4
        cd ${PBS_O_WORKDIR}
-       bowtie2 -p ${NCPUS} -x etec -l etec_1.cut.fq -2 etec_2.cut.fq -S etec_bowtie2_2.sam
+       bowtie2 -p ${NCPUS} -x etec -1 etec_1.cut.fq -2 etec_2.cut.fq -S etec_bowtie2_2.sam
 
 2. qsubで実行する。
 
