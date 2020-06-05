@@ -81,7 +81,8 @@ heatmap.2(
 #### 5. ユークリッド距離、コサイン係数を使ったクラスタリング結果の違いをdendextendパッケージに含まれる関数を使って可視化する。
 ``` R
 
-rowDendrogramList <- dendlist(rowClusters1, rowClusters2)
+rowDendrogramList <- dendlist(as.dendrogram(rowClusters1) as.dendrogram(rowClusters2))
+
 png("tanglegram_row.png", 
     width=480*4, height=480*2, res=200 # 適宜、図の大きさ・解像度はこれら３つの引数で調節する
 )
