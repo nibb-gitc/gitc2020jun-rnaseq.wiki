@@ -89,20 +89,19 @@ hisat2 -p 4 --dta -x genome -1 4D_rep1_R1.fastq -2 4D_rep1_R2.fastq -S 4D_rep1.s
 ```
 391510 reads; of these:
   391510 (100.00%) were paired; of these:
-    13678 (3.49%) aligned concordantly 0 times
-    303880 (77.62%) aligned concordantly exactly 1 time
-    73952 (18.89%) aligned concordantly >1 times
+    16524 (4.22%) aligned concordantly 0 times
+    315348 (80.55%) aligned concordantly exactly 1 time
+    59638 (15.23%) aligned concordantly >1 times
     ----
-    13678 pairs aligned concordantly 0 times; of these:
-      2810 (20.54%) aligned discordantly 1 time
+    16524 pairs aligned concordantly 0 times; of these:
+      2755 (16.67%) aligned discordantly 1 time
     ----
-    10868 pairs aligned 0 times concordantly or discordantly; of these:
-      21736 mates make up the pairs; of these:
-        12548 (57.73%) aligned 0 times
-        6979 (32.11%) aligned exactly 1 time
-        2209 (10.16%) aligned >1 times
-98.40% overall alignment rate
-
+    13769 pairs aligned 0 times concordantly or discordantly; of these:
+      27538 mates make up the pairs; of these:
+        15610 (56.69%) aligned 0 times
+        10157 (36.88%) aligned exactly 1 time
+        1771 (6.43%) aligned >1 times
+98.01% overall alignment rate
 ```
 
 のようなレポートが表示されて終了する。マッピング率など有用な情報なので、テキストファイルにコピー＆ペーストして保存しておくと良い。
