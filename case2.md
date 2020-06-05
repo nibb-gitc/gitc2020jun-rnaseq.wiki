@@ -107,17 +107,16 @@ done
 
 IGV で可視化。
 
+1. 手元のマシンに全ての ```sorted.bam``` を ```scp``` コマンドで転送してくること。
+
 1. IGVを立上げる。
 
-2.メニュー　Genomes > Load Genome From File...
-でｇenome.faを選択
-File > Load from File ...
-でgenes.gtfを選択
+1. メニュー ```Genomes > Load Genome From File...``` で ```ｇenome.fa``` を選択、```File > Load from File ...``` 
+で ```genes.gtf``` を選択
 
-3.File > Load from File ...
-で作製した.sort.bamを読み込む
+1. ```File > Load from File ...``` で作製した ```.sorted.bam``` を読み込む
 
-4. 適当にズームアップする。
+1. 適当にズームアップする。
 
 
 <img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/ws_2012_000661.png" width="320">
