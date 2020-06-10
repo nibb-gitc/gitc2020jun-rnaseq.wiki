@@ -19,7 +19,7 @@ $ scp –r courseXX@bias5.nibb.ac.jp:data ./
 
 方法２　以下のサイトからダウンロード
 
-* http://www.nibb.ac.jp/cproom/gitc/nibb_gitc_rnaseq_20200604.tar.gz
+* https://www.nibb.ac.jp/cproom/gitc/gitc202002.html
 
 dataに含まれるファイルは圧縮前約4.6GB、圧縮後のtar.gzが2.4GBとやや大きいですので、通信環境に留意した上でデータ転送を行ってください。
 
