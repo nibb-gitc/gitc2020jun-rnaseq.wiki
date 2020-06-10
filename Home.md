@@ -40,7 +40,7 @@
 
 ### サンプルデータ
 
-* [[sample_data]] コースや練習問題に利用するデータについて
+* [sample_data](https://www.nibb.ac.jp/cproom/gitc/gitc202002.html)
 
 
 
