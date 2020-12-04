@@ -32,7 +32,8 @@
 * [RNA-seq：_de novo_](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC2006-RNAseqDeNovo.pdf)
 * [Gene Ontology 解析](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC2006-Annot_GO.pdf)
 
-講義資料の著作権は基礎生物学研究所に帰属します。無断転載や営利使用を禁止します。引用等のお問い合わせは重信教授まで (shige@nibb.ac.jp) 
+講義資料の著作権は基礎生物学研究所に帰属します。無断転載や営利使用を禁止します。引用等のお問い合わせは重信教授まで (shige@nibb.ac.jp)<br> 
+The copyright of the lecture materials belongs to the National Institute for Basic Biology, Japan.<br>Unauthorized reproduction or commercial use is prohibited.<br>For inquiries such as quotations, please contact Professor Shigenobu (shige@nibb.ac.jp).
 
 ### 練習問題・実戦演習
 
