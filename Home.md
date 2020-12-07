@@ -21,9 +21,9 @@
 カラー版 PDF
 
 * [RNA-seq 入門 概論（Overview）](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC2006-overview_HO.pdf)
-* [NGS 基本フォーマットとツール 復習と補足](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NGS_advanced.pdf)
+* [NGS 基本フォーマットとツール 復習と補足(NGS format and tools)](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NGS_advanced.pdf)
     * [回答](https://github.com/nibb-gitc/gitc2020jun-rnaseq/files/4727460/NGS_advanced.pdf)
-* [NGS 基本ツール：IGV](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NGS_IGV.pdf)
+* [NGS 基本ツール：IGV(NGS basic tools: IGV)](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NGS_IGV.pdf)
 * [RNA-seq の解析パイプライン：基礎(RNA-seq analysis pipeline: Basics)](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC200604-RNAseqPLbasic.pdf)
 * [RNA-seq：トランスクリプトベース(RNA-seq analysis pipeline: Transcript-based)](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC2006-RNAseqTranscriptBased.pdf)
 * [RNA-seq：ゲノムベース(RNA-seq analysis pipeline: Genome-based)](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/RNA-Seq%20genome%20base.pdf)
