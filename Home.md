@@ -28,7 +28,8 @@
 * [RNA-seq：トランスクリプトベース(RNA-seq analysis pipeline: Transcript-based)](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC2006-RNAseqTranscriptBased.pdf)
 * [RNA-seq：ゲノムベース(RNA-seq analysis pipeline: Genome-based)](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/RNA-Seq%20genome%20base.pdf)
 * [多変量解析(Multivariate analysis)](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NIBB_training_course_2020Jul_MS_p-h_v1.pdf)
-* [多変量解析(補足資料)](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NIBB_training_course_2020Jul_MS1_v0_design-contrast_matrix.key.pdf)
+* [多変量解析(補足資料)(
+Multivariate analysis (Supplementary material))](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/NIBB_training_course_2020Jul_MS1_v0_design-contrast_matrix.key.pdf)
 * [RNA-seq：_de novo_(RNA-seq analysis pipeline: _de novo_)](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC2006-RNAseqDeNovo.pdf)
 * [Gene Ontology 解析(Gene Ontology analysis)](https://github.com/nibb-gitc/gitc2020jun-rnaseq/blob/master/textbook/GITC2006-Annot_GO.pdf)
 
